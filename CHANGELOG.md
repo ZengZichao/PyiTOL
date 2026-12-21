@@ -35,6 +35,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   severity (ERROR, not CRITICAL), the template counts (33 types, 34 dedicated
   subcommands), and translation drift across the README, CLI, API,
   troubleshooting and tutorial pages.
+- **Examples**: the basic upload demo no longer prints a masked excerpt of the
+  API key, which resolves the CodeQL `py/clear-text-logging-sensitive-data`
+  alert.
 - **Examples**: the API and template demos no longer poll `query_status()`
   before an export. iTOL exposes no readiness endpoint and every
   `query_status()` call performs one full SVG export, so the demos now take a
