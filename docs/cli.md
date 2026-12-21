@@ -8,22 +8,22 @@
 
 | 参数 | 简写 | 默认值 | 说明 |
 |------|------|--------|------|
-| `--version` | | | 显示版本号、发布日期、Git哈希、依赖库版本及许可证 |
-| `--verbose` | | `False` | 显示详细日志（DEBUG级别） |
-| `--quiet` | `-q` | `False` | 仅显示关键信息（WARNING级别） |
+| `--version` | | | 显示版本号、发布日期、Git 哈希、依赖库版本及许可证 |
+| `--verbose` | | `False` | 显示详细日志（DEBUG 级别） |
+| `--quiet` | `-q` | `False` | 仅显示关键信息（WARNING 级别） |
 | `--config` | `-c` | | YAML/JSON 配置文件路径（可多次指定，后者覆盖前者） |
 | `--log-file` | | | 日志文件路径（同时输出到文件） |
 | `--low-memory` | | `False` | 低内存模式（适用于大型数据集） |
 
 ## 命令总览
 
-```
+```text
 pyitol [全局参数] <主命令> <子命令> [参数]
 ```
 
 ---
 
-## self-test - 自检模式
+## self-test — 自检模式
 
 ### `pyitol self-test`
 
@@ -34,6 +34,7 @@ pyitol self-test
 ```
 
 输出 `[PASS]/[FAIL]` 表格，验证：
+
 - 第三方依赖库可导入及版本
 - 内部模块可导入
 - Newick 树解析
@@ -45,11 +46,11 @@ pyitol self-test
 
 ---
 
-## validate - 输入验证
+## validate — 输入验证
 
 ### `pyitol validate`
 
-验证输入文件格式、颜色代码和节点ID一致性。支持深度验证和对抗性防护。
+验证输入文件格式、颜色代码和节点 ID 一致性。支持深度验证和对抗性防护。
 
 ```bash
 # 基本验证
@@ -64,18 +65,19 @@ pyitol validate --tree tree.nwk --taxonomy tax.csv --sequence seqs.fasta --alpha
 | `--tree` | `-t` | 树文件路径 |
 | `--taxonomy` | | 分类表格文件路径 |
 | `--sequence` | `-s` | 序列文件路径 |
-| `--alphabet` | | 预期字母表: `auto`/`DNA`/`RNA`/`protein`/`any` |
+| `--alphabet` | | 预期字母表：`auto`/`DNA`/`RNA`/`protein`/`any` |
 | `--template` | | 模板文件路径（可多次指定） |
 | `--color` | | 颜色代码（可多次指定） |
 
 **深度验证内容**：
-- 树文件：括号平衡、负分支长度(CRITICAL)、空节点名(ERROR)、重复tip名(ERROR)、多根节点(ERROR)
-- 序列文件：字母表检测(DNA/RNA/protein)、ID唯一性、长度一致性
-- 对抗性防护：恶意字符(控制字符/双向文本)、循环依赖、空文件
+
+- 树文件：括号平衡、负分支长度（CRITICAL）、空节点名（ERROR）、重复 tip 名（ERROR）、多根节点（ERROR）
+- 序列文件：字母表检测（DNA/RNA/protein）、ID 唯一性、长度一致性
+- 对抗性防护：恶意字符（控制字符/双向文本）、循环依赖、空文件
 
 ---
 
-## config - 配置文件管理
+## config — 配置文件管理
 
 ### `pyitol config init`
 
@@ -88,14 +90,14 @@ pyitol config init --output pyitol_config.yaml
 | 参数 | 默认值 | 说明 |
 |------|--------|------|
 | `--output` / `-o` | `pyitol_config.yaml` | 输出配置文件路径 |
-| `--api-key-file` | `.itolapi.key` | API密钥文件路径 |
+| `--api-key-file` | `.itolapi.key` | API 密钥文件路径 |
 | `--default-format` | `svg` | 默认导出格式 |
 
 ---
 
-## template - 模板管理
+## template — 模板管理
 
-### `pyitol template create <类型>` ⭐ 统一入口
+### `pyitol template create <类型>` — 统一入口
 
 根据类型创建 iTOL v7 模板文件。这是模板生成的**推荐统一入口**。
 
@@ -152,7 +154,7 @@ pyitol template create-collapse \
 | `tanglegram` | 纠缠图 | `--connections` |
 | `placement` | 系统发育放置 | `--data-file` |
 | `timescale` | 时间尺度 | `--data-file` |
-| `meme` | MEME基序 | `--data-file` |
+| `meme` | MEME 基序 | `--data-file` |
 | `manual` | 手动注释 | `--data-file` |
 
 > **注意**：统一入口 `template create` 支持 33 种类型。另有 `external-shape-bubble`（气泡外部形状，`external-shape` 的变体）需通过专用子命令 `pyitol template create-external-shape-bubble` 创建，不在统一入口支持范围内。此外还有 34 个专用 `create-*` 子命令可用（`pyitol template create-color-strip` 等）：其中 33 个与统一入口的 33 种类型一一对应、功能等价，另 1 个即 `create-external-shape-bubble`。
@@ -165,10 +167,10 @@ pyitol template create-collapse \
 | `--taxonomy` / `-t` | | | 分类信息表格文件路径 |
 | `--tree` / `-r` | | | 树文件路径 |
 | `--column` / `-c` | | | 数据列名 |
-| `--columns` | | | 多个数据列名,逗号分隔 |
-| `--colors` | | | 自定义颜色映射JSON |
+| `--columns` | | | 多个数据列名，逗号分隔 |
+| `--colors` | | | 自定义颜色映射 JSON |
 | `--label` / `-l` | | `dataset` | 数据集标签（保持默认时按类型替换为该类型的默认标签，如 `color_strip`、`heatmap`） |
-| `--id-column` | | `id` | ID列名 |
+| `--id-column` | | `id` | ID 列名 |
 | `--separator` / `-s` | | `TAB` | 数据分隔符（模板数据行的字段分隔符，非名称内的分类等级分隔符） |
 | `--palette` | | | 配色预设（仅 `color-strip` 会读取该值，且当前保留不生效，见子命令参考） |
 | `--data-file` / `-d` | | | 数据文件路径 |
@@ -179,10 +181,10 @@ pyitol template create-collapse \
 
 | 参数 | 说明 |
 |------|------|
-| `--node-ids` / `-n` | 要折叠的节点ID,逗号分隔 |
+| `--node-ids` / `-n` | 要折叠的节点 ID，逗号分隔 |
 | `--taxon` | 要折叠的类群名称（需配合 `--taxonomy` 和 `--tree`） |
 | `--rank` | 分类等级（如 Phylum, Class） |
-| `--strict` | 严格模式: 非单系群时终止（默认跳过） |
+| `--strict` | 严格模式：非单系群时终止（默认跳过） |
 
 > **注意**：`--strict` 仅由专用子命令 `template create-collapse` 接受；统一入口 `template create collapse` 没有该选项。
 
@@ -209,7 +211,7 @@ pyitol template validate --template colors.txt
 
 ---
 
-## taxonomy - 分类分析
+## taxonomy — 分类分析
 
 ### `pyitol taxonomy ranks`
 
@@ -229,7 +231,7 @@ pyitol taxonomy extract --taxonomy taxonomy.csv --tree tree.nwk --rank Phylum --
 
 ### `pyitol taxonomy extract-stats`
 
-提取分类统计信息（成员数、LCA节点等）。
+提取分类统计信息（成员数、LCA 节点等）。
 
 ```bash
 pyitol taxonomy extract-stats --taxonomy taxonomy.csv --tree tree.nwk --rank Phylum --output stats.csv
@@ -259,12 +261,13 @@ pyitol taxonomy extract-from-names --tree tree.nwk \
 |------|--------|------|
 | `--tree` / `-r` | | 树文件路径 |
 | `--output` / `-o` | `taxonomy_from_names.csv` | 输出分类表格路径 |
-| `--format` / `-f` | `auto` | 命名格式: `auto`/`gtdb`/`embedded`/`ncbi` |
+| `--format` / `-f` | `auto` | 命名格式：`auto`/`gtdb`/`embedded`/`ncbi` |
 | `--delimiter` / `-d` | `_` | 名称分段符（拆分末端名称内的分类等级片段） |
 | `--taxonomy-levels` | | 自定义分类级别前缀 |
 | `--taxonomy-delimiter-mode` | `segment` | 嵌入式格式的名称解析策略：`segment`（默认，正向逐段匹配）/ `reverse`（严格逆序）/ `greedy`（从首个 `_d_` 截取） |
 
 **支持的格式**：
+
 - **GTDB (Format B)**: `d__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;...`
 - **Embedded (Format A)**: `GB_GCA_0001_d_Bacteria_p_Proteo_c_Gamma_o_Enter_f_Enter_g_Escherichia`
 - **NCBI**: `Genus_species`
@@ -291,14 +294,15 @@ pyitol taxonomy monophyly --taxonomy taxonomy.csv --tree tree.nwk \
 | `--taxonomy` / `-t` | 分类表格文件路径 |
 | `--tree` / `-r` | 树文件路径 |
 | `--rank` | 分类等级名称 |
-| `--taxa` | 指定分类群名称,逗号分隔（支持 LUCA/LACA/LBCA/ROOT） |
-| `--taxa-file` | 包含分类群名称的文件(每行一个) |
+| `--taxa` | 指定分类群名称，逗号分隔（支持 LUCA/LACA/LBCA/ROOT） |
+| `--taxa-file` | 包含分类群名称的文件（每行一个） |
 | `--output` / `-o` | 输出文件路径 |
-| `--id-column` | ID列名 |
+| `--id-column` | ID 列名 |
 | `--multi-tree-mode` / `-m` | 已接收但当前**无效果**：为将来预留的声明，从未传给读树代码。策略 `ask`/`first`/`last`/`split`（`all` 为 `split` 的内部别名）是库函数 `core/parser.load_tree` 的能力 |
-| `--polytomy-mode` | 多歧节点处理策略: `strict`/`relaxed`/`data-insufficient`，默认 `strict`。当类群成员只占据多歧 LCA 的部分子分支时：`strict`（默认）与 `data-insufficient` 判为数据不足（data_insufficient）；`relaxed` 判为并系（paraphyletic）而非复系 |
+| `--polytomy-mode` | 多歧节点处理策略：`strict`/`relaxed`/`data-insufficient`，默认 `strict`。当类群成员只占据多歧 LCA 的部分子分支时：`strict`（默认）与 `data-insufficient` 判为数据不足（data_insufficient）；`relaxed` 判为并系（paraphyletic）而非复系 |
 
 **特殊标识符**：
+
 - `LUCA`：所有细菌和古菌的 MRCA
 - `LACA`：所有古菌的 MRCA
 - `LBCA`：所有细菌的 MRCA
@@ -325,17 +329,17 @@ pyitol taxonomy check-and-style \
 | 参数 | 说明 |
 |------|------|
 | `--tree` / `-r` | 树文件路径 |
-| `--taxonomy` / `-t` | 分类表格文件路径(可选,不提供则从树末端名称提取) |
-| `--taxon` | 要检查的类群名称(支持 LUCA/LACA/LBCA/ROOT) |
-| `--rank` | 分类等级(默认 Genus) |
-| `--action` / `-a` | 美化类型: `color-branch`/`highlight`/`color-strip`（默认 `color-branch`） |
-| `--color` | 指定颜色(HEX)，不指定则自动分配 |
+| `--taxonomy` / `-t` | 分类表格文件路径（可选，不提供则从树末端名称提取） |
+| `--taxon` | 要检查的类群名称（支持 LUCA/LACA/LBCA/ROOT） |
+| `--rank` | 分类等级（默认 Genus） |
+| `--action` / `-a` | 美化类型：`color-branch`/`highlight`/`color-strip`（默认 `color-branch`） |
+| `--color` | 指定颜色（HEX），不指定则自动分配 |
 | `--output` / `-o` | 输出模板文件路径（默认 `styled_template.txt`） |
-| `--id-column` | ID列名（默认 `id`） |
-| `--name-format` | 命名格式: `auto`/`gtdb`/`embedded`/`ncbi`（默认 `auto`，仅无 `--taxonomy` 时使用） |
+| `--id-column` | ID 列名（默认 `id`） |
+| `--name-format` | 命名格式：`auto`/`gtdb`/`embedded`/`ncbi`（默认 `auto`，仅无 `--taxonomy` 时使用） |
 | `--palette` | 配色预设（默认 `nature`） |
-| `--separator` | 数据分隔符: `TAB`/`SPACE`/`COMMA`（默认 `TAB`） |
-| `--domain-column` | Domain列名(用于LUCA/LACA/LBCA解析) |
+| `--separator` | 数据分隔符：`TAB`/`SPACE`/`COMMA`（默认 `TAB`） |
+| `--domain-column` | Domain 列名（用于 LUCA/LACA/LBCA 解析） |
 | `--multi-tree-mode` / `-m` | 已接收但当前**无效果**：为将来预留的声明，从未传给读树代码。策略 `ask`/`first`/`last`/`split`（`all` 为 `split` 的内部别名）是库函数 `core/parser.load_tree` 的能力 |
 | `--taxonomy-source-priority` | 混合来源优先级：`table`（默认，表格优先）/ `embedded`（树名优先） |
 
@@ -350,6 +354,7 @@ pyitol taxonomy style \
 ```
 
 **支持的美化动作** (`--action`)：
+
 - `color-branch` / `color-label` / `color-range` / `color-strip`
 - `style-branch` / `style-label`
 - `width` / `highlight` / `symbol` / `range` / `gradient`
@@ -372,7 +377,7 @@ pyitol taxonomy convert-connect --input binary.csv --output connections.csv
 
 ---
 
-## task - API 任务管理
+## task — API 任务管理
 
 ### `pyitol task upload`
 
@@ -497,7 +502,7 @@ pyitol task run --config-list batch.yaml
 
 ---
 
-## tree - 树文件操作
+## tree — 树文件操作
 
 ### `pyitol tree info`
 
@@ -517,7 +522,7 @@ pyitol tree format-support-values --tree tree.nwk --output formatted.nwk
 
 ---
 
-## utils - 实用工具
+## utils — 实用工具
 
 ### `pyitol utils tree-info`
 
@@ -568,7 +573,7 @@ pyitol utils long-to-wide --data long.csv --id-column id -o wide.csv
 pyitol utils count-to-tree --data counts.csv --output tree.nwk --method upgma
 ```
 
-### `pyitol utils df-tree` ⭐
+### `pyitol utils df-tree`
 
 从数据框直接构建 Newick 格式的系统发育树。
 
@@ -610,7 +615,7 @@ pyitol utils preview --taxonomy tax.csv --tree tree.nwk --column Phylum
 
 ---
 
-## learn - 模板反向学习
+## learn — 模板反向学习
 
 ### `pyitol learn template`
 
@@ -628,7 +633,7 @@ pyitol learn template --template t1.txt --template t2.txt --output learned.json
 pyitol learn palette --preset-name nature
 ```
 
-### `pyitol learn train-theme` ⭐
+### `pyitol learn train-theme`
 
 批量学习模板目录中的主题，生成推荐默认参数。
 
@@ -638,7 +643,7 @@ pyitol learn train-theme --dir ./templates --output theme.json --min-freq 0.5
 
 ---
 
-## replay - 操作回放
+## replay — 操作回放
 
 ### `pyitol replay`
 
@@ -687,7 +692,7 @@ PyiTOL 支持通过 `--config` 传入 YAML/JSON 配置文件作为全局参数�
 | 退出码 | 含义 | 说明 |
 |--------|------|------|
 | 0 | 成功 | 操作正常完成 |
-| 1 | 运行错误 | 内部错误、依赖问题、API失败 |
-| 2 | 参数错误 | 无效的CLI参数、验证失败 |
+| 1 | 运行错误 | 内部错误、依赖问题、API 失败 |
+| 2 | 参数错误 | 无效的 CLI 参数、验证失败 |
 | 3 | 数据错误 | 输入文件格式/内容错误 |
 | 130 | 用户中断 | 收到 SIGINT (Ctrl+C) |

@@ -1,6 +1,6 @@
 # Taxonomy Analysis Tutorial
 
-[中文](taxonomy.md) | English
+English | [中文](taxonomy.md)
 
 PyiTOL provides a complete taxonomy analysis toolchain: rank identification, information extraction, monophyly detection, and automated styling.
 

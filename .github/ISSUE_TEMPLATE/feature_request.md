@@ -1,6 +1,6 @@
 ---
 name: Feature Request / 功能建议
-about: Suggest a new feature or enhancement for PyiTOL / 为PyiTOL提出新功能或改进建议
+about: Suggest a new feature or enhancement for PyiTOL / 为 PyiTOL 提出新功能或改进建议
 labels: enhancement
 ---
 
@@ -19,10 +19,10 @@ A clear description of what you want to happen.
 Describe any alternative solutions or features you've considered.
 请描述你考虑过的其他替代方案。
 
-## iTOL Template Type (if applicable) / iTOL模板类型（如适用）
+## iTOL Template Type (if applicable) / iTOL 模板类型（如适用）
 
 If this relates to a specific iTOL template type, please indicate which one.
-如果与特定iTOL模板类型有关，请注明是哪一个。
+如果与特定 iTOL 模板类型有关，请注明是哪一个。
 
 ## Additional Context / 补充说明
 

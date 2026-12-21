@@ -16,20 +16,20 @@ PyiTOL 封装了 iTOL 的三个批量 API 端点，支持自动重试、错误�
 
 支持三种方式（优先级从高到低）：
 
-### 方式1：命令行参数
+### 方式 1：命令行参数
 
 ```bash
 pyitol task upload --tree tree.nwk --api-key YOUR_API_KEY
 ```
 
-### 方式2：环境变量
+### 方式 2：环境变量
 
 ```bash
 export ITOL_API_KEY=YOUR_API_KEY
 pyitol task upload --tree tree.nwk
 ```
 
-### 方式3：密钥文件
+### 方式 3：密钥文件
 
 在项目目录创建 `.itolapi.key` 文件，写入纯文本 API Key：
 
@@ -209,6 +209,7 @@ PyiTOL 内置了 iTOL API 错误翻译表，将 iTOL 返回的英文错误信息
 ## 网络重试
 
 API 客户端内置指数退避重试策略：
+
 - 自动重试 HTTP 429, 500, 502, 503, 504
 - 默认重试 3 次
 - 可通过 `--retry` 参数调整
@@ -337,16 +338,16 @@ print(theme)
 |------|------|
 | `list_presets()` | 列出全部 30 个数据集模板预设名 |
 | `get_preset(name)` | 按名获取模板 schema 类实例 |
-| `get_palette(preset_name, palette_name='primary', n=None)` | 获取调色板颜色列表（`preset_name` 为 `nature`/`cell`/`colorblind`） |
-| `list_all_palettes()` | 分组列出所有可用调色板名 |
+| `get_palette(preset_name, palette_name='primary', n=None)` | 获取配色列表（`preset_name` 为 `nature`/`cell`/`colorblind`） |
+| `list_all_palettes()` | 分组列出所有可用配色名 |
 
 ```python
 from pyitol.templates.presets import get_palette, list_all_palettes, list_presets
 
 print(list_presets())            # 30 个预设名
-print(list_all_palettes())       # 按 nature/cell/colorblind 分组的调色板名
+print(list_all_palettes())       # 按 nature/cell/colorblind 分组的配色名
 colors = get_palette("nature")            # 默认取 primary
-colors = get_palette("nature", "vibrant") # 指定子调色板
+colors = get_palette("nature", "vibrant") # 指定配色子集
 ```
 
 等效命令行：`pyitol learn palette --preset-name nature`。

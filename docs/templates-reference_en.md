@@ -1,12 +1,12 @@
 # Template Generation Subcommand Reference (`template create-*`)
 
-[中文](templates-reference.md) | English
+English | [中文](templates-reference.md)
 
 This page documents all **34 dedicated subcommands** under `pyitol template` (`pyitol template create-*`). They are functionally equivalent to the unified entry point `pyitol template create <type>`, but each command accepts only its type-specific parameters — ideal for precise scripting, with no need to remember the `template_type` string.
 
 > The 34 dedicated subcommands on this page cover the 33 types supported by the unified entry `pyitol template create` plus the `external-shape-bubble` variant (which is not part of the unified entry and is only available through the dedicated subcommand documented here). Use the unified entry for occasional template generation; use dedicated subcommands for fixed-type batch calls in pipelines.
 
-## Common options
+## Common Options
 
 These 5 options are accepted by **all 34** commands on this page (defaults taken from source):
 
@@ -33,6 +33,7 @@ The remaining options are **not available on every command**; measured applicabi
 > As with the unified entry, dedicated subcommands **also support** `--force`/`-f` and `--no-clobber`: `--force` overwrites an existing output file, `--no-clobber` skips it (the command returns without rewriting the file). If neither is set and the output file already exists, the command errors out.
 
 By **required inputs** taken from each command signature, the commands fall into three classes (16 + 9 + 9 = 34):
+
 - **Datasets**: 14 of them require "tree + taxonomy" as mandatory input (`--tree` and `--taxonomy`); the two exceptions are `create-connections` and `create-domains`, whose mandatory input is an external JSON file (`--connections` / `--data`) with zero dependency on `--tree` and `--taxonomy`.
 - **Tree structure**: these commands alter the tree itself. `create-tree-colors`, `create-branch-gradient`, `create-ranges`, `create-highlight`, `create-style` require `--tree` and `--taxonomy`; `create-collapse` keeps both optional (`--node-ids` or `--taxon`+`--rank`, one of the two); `create-prune` needs only `--node-ids`; `create-spacing` and `create-arrow` need only an external data file (`--data` / `--data-file`).
 - **Advanced**: extra annotations attached to the tree. `create-linechart`, `create-image`, `create-alignment`, `create-external-shape-bubble` require `--tree` and `--taxonomy`; `create-tanglegram` needs only `--connections`; `create-placement`, `create-timescale`, `create-meme`, `create-manual` need only `--data-file`, reading neither `--tree` nor `--taxonomy`.
@@ -478,7 +479,7 @@ pyitol template create-external-shape-bubble \
 
 ---
 
-## Related pages
+## Related Pages
 
 - [CLI Reference](cli_en.md): command overview, the unified `template create` entry, global options, and exit codes.
 - [Template Tutorial](tutorials/templates_en.md): selecting and combining the 33 unified-entry types plus the `external-shape-bubble` variant.

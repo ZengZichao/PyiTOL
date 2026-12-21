@@ -33,13 +33,14 @@
 > 与统一入口一致，专用子命令**同样支持** `--force`/`-f` 与 `--no-clobber`：`--force` 覆盖已存在的输出文件，`--no-clobber` 跳过已存在的输出文件（此时命令直接返回，不重写文件）。两者都未指定而输出文件已存在时，命令报错退出。
 
 按各命令签名中的**必填输入**，本页命令分为三类（共 16 + 9 + 9 = 34 个）：
+
 - **数据集注释类**：其中 14 个以“树 + 分类表”为必填输入（需 `--tree` 与 `--taxonomy`）；例外是 `create-connections` 与 `create-domains`，它们的必填输入是外部 JSON 文件（`--connections` / `--data`），完全不需要 `--tree` 与 `--taxonomy`。
 - **树结构操作类**：改变树本身的结构与外观。`create-tree-colors`、`create-branch-gradient`、`create-ranges`、`create-highlight`、`create-style` 必填 `--tree` 与 `--taxonomy`；`create-collapse` 二者皆可省略（`--node-ids` 与 `--taxon`+`--rank` 二选一）；`create-prune` 只需 `--node-ids`；`create-spacing`、`create-arrow` 只需外部数据文件（`--data` / `--data-file`）。
 - **高级注释类**：挂靠到树上的附加注释。`create-linechart`、`create-image`、`create-alignment`、`create-external-shape-bubble` 必填 `--tree` 与 `--taxonomy`；`create-tanglegram` 只需 `--connections`；`create-placement`、`create-timescale`、`create-meme`、`create-manual` 只需 `--data-file`，这四类既不读 `--tree` 也不读 `--taxonomy`。
 
 ---
 
-## 一、数据集注释类（Datasets）
+## 1. 数据集注释类（Datasets）
 
 ### `pyitol template create-color-strip`
 
@@ -240,7 +241,7 @@ pyitol template create-domains \
 
 ---
 
-## 二、树结构操作类（Tree Structure）
+## 2. 树结构操作类（Tree Structure）
 
 ### `pyitol template create-tree-colors`
 
@@ -367,7 +368,7 @@ pyitol template create-arrow --data-file arrows.csv --arrow-size 40 --output arr
 
 ---
 
-## 三、高级注释类（Advanced）
+## 3. 高级注释类（Advanced）
 
 ### `pyitol template create-linechart`
 

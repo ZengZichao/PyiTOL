@@ -3,6 +3,7 @@
 [English](RELEASE.md) | 中文
 
 本手册覆盖完整的「GitHub 发布 + PyPI 发布」流程。当前仓库已具备：
+
 - 初始 commit `c8220f1`，已发布至最新 tag `v1.0.3`（在该 tag 上 `setuptools_scm` 推导出的版本为 `1.0.3`；若工作区已含其后的提交，推导结果会变成 `1.0.4.devN+g…`）；
 - `.github/workflows/publish.yml`：打 `v*` tag 自动构建并发布到 PyPI（Trusted Publishing / OIDC，无需令牌）；
 - 全仓链接已指向实际仓库 `https://github.com/ZengZichao/PyiTOL`（owner 为 `ZengZichao`、仓库名为 `PyiTOL`，与 `git remote -v`、`pyproject.toml`、`CITATION.cff`、`.zenodo.json`、`mkdocs.yml` 及各 README 一致），`.github/workflows/publish.yml` 的前置说明中登记的 Trusted Publisher owner 同为 `ZengZichao`。
@@ -14,14 +15,17 @@
 ## 0. 发布前置检查（必须完成）
 
 ### 0.1 处理 `/discussions` 链接
+
 README / README_CN 中若含 `…/discussions` 链接，需在仓库 **Settings → General → Features** 勾选 **Discussions**，否则会 404。若不想启用，直接删除该链接。
 
 ### 0.2 本地干净构建验证
+
 ```bash
 rm -rf build dist src/pyitol.egg-info src/pyitol/_version.py
 python -m build
 twine check dist/*        # 校验 sdist / wheel 元数据是否合法
 ```
+
 若 `twine` / `build` 未安装：`pip install build twine`。
 
 ---
@@ -29,10 +33,12 @@ twine check dist/*        # 校验 sdist / wheel 元数据是否合法
 ## 1. 路径 A：私有验证 → 改公开（推荐）
 
 ### 1.1 在 GitHub 新建**私有**仓库
+
 - 仓库名 `PyiTOL`（全仓链接使用的就是这个名字；PyPI 发行包名仍为小写 `pyitol`），**不要**勾选 Initialize with README / .gitignore / License（本地已有完整历史）。
 - 记下仓库 URL：`https://github.com/ZengZichao/PyiTOL.git`
 
 ### 1.2 推送 `main`（先**不要**推送 tag）
+
 ```bash
 git branch -M main
 git remote add origin https://github.com/ZengZichao/PyiTOL.git
@@ -40,6 +46,7 @@ git push -u origin main          # 只推 main，不推 tag
 ```
 
 ### 1.3 私有阶段验证
+
 - 打开仓库 **Actions** 页，确认 CI（`ci.yml`）通过。
 - 本地跑功能自检：
   ```bash
@@ -50,6 +57,7 @@ git push -u origin main          # 只推 main，不推 tag
 - 此时仓库仍是 Private，外界看不到，可安心检查代码、密钥、日志等。
 
 ### 1.4 在 PyPI 配置 Trusted Publisher（一次性）
+
 1. 注册 / 登录 https://pypi.org
 2. **Account settings → Publishing → Add a new trusted publisher**：
    - PyPI project name: `pyitol`
@@ -60,13 +68,16 @@ git push -u origin main          # 只推 main，不推 tag
 3. 保存。**此时仓库即使是 Private 也能发布**，Trusted Publisher 不限制可见性——所以下面步骤 1.5 改公开之前，只要你不 push tag，就不会误发。
 
 ### 1.5 改为公开
+
 仓库 **Settings → General → Danger Zone → Change repository visibility → Make public**。
 历史、既有 tag、当前版本 `v1.0.3` 全部保留，零搬运。
 
 ### 1.6 正式发布（最后一步：推送 tag）
+
 ```bash
 git push origin --tags        # 推送 v* tag → 触发 publish.yml → 发布到 PyPI
 ```
+
 - 在 **Actions** 页观察 `Publish to PyPI` 是否成功。
 - `publish.yml` 只负责构建并发布到 PyPI——**CI 里没有任何步骤会创建 GitHub Release**，推送 tag 同样不会自动创建。若需要 Release（Zenodo 必须要），请按 4.2 用 `gh release create` 显式创建。
 
@@ -83,6 +94,7 @@ rm -rf build dist
 python -m build
 twine upload --repository testpypi dist/*     # 按提示输入 TestPyPI 的 username(__token__)/password(token)
 ```
+
 - 演练验证的是「打包 + 上传」链路；正式发布仍走 1.6 的 GitHub Actions（Trusted Publishing）。
 - 可选：也可在 TestPyPI 后台配 Trusted Publisher，用 `git tag -a v0.0.0-test ...` 走 Actions 演练，但本地 `twine` 更简单。
 
@@ -104,12 +116,14 @@ twine upload --repository testpypi dist/*     # 按提示输入 TestPyPI 的 use
 ## 4. Zenodo DOI（论文引用）
 
 ### 4.1 一次性配置（网页操作）
+
 1. 登录 https://zenodo.org（建议直接用 GitHub 账号登录）。
 2. **Settings → GitHub → Connect GitHub account**（或 Sync now），同步仓库列表。
 3. 找到 `ZengZichao/PyiTOL`，点击开关 **Enable**。
 4. 仓库根目录已含 `.zenodo.json`（标题 / 作者 / ORCID / license / 关键词，Zenodo 归档时自动读取），无需额外设置。
 
 ### 4.2 触发与验证
+
 - 每次发布 GitHub **Release** 时，Zenodo 自动抓取仓库快照并生成 DOI（约 1 分钟内，可在 Zenodo 记录页看到）。
 - ⚠️ Zenodo 只响应 **Release**，不响应 tag 推送。而 GitHub 推 tag 不会自动建 Release，需显式创建：
   ```bash
@@ -122,6 +136,7 @@ twine upload --repository testpypi dist/*     # 按提示输入 TestPyPI 的 use
   ```
 
 ### 4.3 DOI 语义
+
 - **版本 DOI**（每个 Release 一个）：`10.5281/zenodo.<id>`，指向该次快照。
 - **概念 DOI**（整个软件系列，不随版本变化）：`10.5281/zenodo.<conceptid>`，始终解析到最新版本。
 - v1.0.0 首发记录：版本 DOI `10.5281/zenodo.22043046`，概念 DOI `10.5281/zenodo.22043045`。
@@ -153,6 +168,7 @@ twine upload --repository testpypi dist/*     # 按提示输入 TestPyPI 的 use
 git remote add public https://github.com/ZengZichao/PyiTOL.git
 git push --mirror public
 ```
+
 之后同样执行 1.4（把公开仓库登记为 Trusted Publisher）→ 1.6 触发发布。
 
 > 路径 A（改可见性）更省事、零搬运，推荐优先使用。

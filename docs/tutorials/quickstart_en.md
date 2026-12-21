@@ -1,6 +1,6 @@
 # Quick Start: From Installation to Figure
 
-[中文](quickstart.md) | English
+English | [中文](quickstart.md)
 
 This tutorial walks you through your first use of PyiTOL in 10 minutes, producing a publication-grade phylogenetic tree figure.
 
@@ -27,11 +27,13 @@ pyitol --help
 Prepare two files:
 
 **tree.nwk** — Phylogenetic tree (Newick format)
-```
+
+```text
 (A:0.1,B:0.2,(C:0.15,D:0.1):0.05);
 ```
 
 **taxonomy.csv** — Taxonomic information for the tips (leaves)
+
 ```csv
 id,Phylum,Genus,GC_content
 A,Proteobacteria,Escherichia,52
@@ -47,7 +49,8 @@ pyitol taxonomy ranks --taxonomy taxonomy.csv
 ```
 
 Output (PyiTOL's runtime console messages are Chinese by default, so the header line below is quoted verbatim; it reads "Available taxonomic ranks:"):
-```
+
+```text
 可用分类等级:
   1. Phylum
   2. Genus
@@ -63,6 +66,7 @@ pyitol taxonomy monophyly \
 ```
 
 View the results:
+
 ```bash
 cat monophyly.csv
 ```

@@ -2,6 +2,10 @@ site_name: PyiTOL Documentation
 site_description: PyiTOL - end-to-end automation for iTOL visualisation / iTOL 可视化全流程自动化工具文档
 site_author: Zichao Zeng
 site_url: https://zengzichao.github.io/PyiTOL/
+repo_url: https://github.com/ZengZichao/PyiTOL
+repo_name: ZengZichao/PyiTOL
+edit_uri: edit/main/docs/
+strict: true
 theme:
   name: material
   language: zh
@@ -24,10 +28,12 @@ theme:
     - navigation.tabs
     - navigation.sections
     - navigation.expand
+    - navigation.top
     - search.suggest
     - search.highlight
     - content.code.copy
     - content.code.annotate
+    - content.action.edit
 
 extra:
   social:

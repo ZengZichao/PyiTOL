@@ -19,6 +19,7 @@ Thank you for your interest in contributing to PyiTOL!
 ## Development Setup
 
 **Prerequisites:**
+
 - Python 3.10 or later
 - Git
 
@@ -43,7 +44,7 @@ pre-commit install
 
 ## Project Structure
 
-```
+```text
 src/pyitol/
 ├── __main__.py             # python -m pyitol entry point
 ├── exceptions.py           # Exception hierarchy shared by all packages
@@ -102,7 +103,7 @@ Every directory also has an `__init__.py`; `src/pyitol/` additionally contains `
 - **CLI flags**: Every option exposes a long `--flag` name, and none is short-only; frequently used options additionally declare a short alias, whose meaning is command-specific — `-o` is `--output` almost everywhere (only `template bundle` uses `--output-dir`), while `-t` is `--taxonomy` on `taxonomy monophyly`, `--template` on `template validate` and `--tree` on the top-level `validate` command, and `-c` is `--config` at the global level, `--column` under `template create`, `--columns` under `template create-heatmap` and `--connections` under `template create-connections`
 - **Error messages**: Validation messages come from `_ERROR_MESSAGES` in `src/pyitol/core/validator.py`, which keeps a Chinese and an English variant per error code. Chinese is both the default and the fallback language: the active language is thread-local (default `zh`), an unknown language key resolves to the Chinese table, and `set_error_language()` accepts only `zh`/`en`. iTOL API error text, by contrast, is translated into Chinese only (`src/pyitol/utils/reporter.py`). Nothing in the package calls `set_error_language()`, and neither the CLI options nor the config file expose a language switch, so command-line users always get the Chinese texts; see `docs/error_codes_en.md`.
 
-### Fix-tag legend
+### Fix-Tag Legend
 
 Comments under `src/pyitol` still carry traceability markers from historical QA review rounds. A full census of the current code (`grep -rhoE "\b(C|M|H|L|P|R)[0-9]+\b" src/pyitol --include="*.py"`, plus the lowercase `m[0-9]+` series) shows that only the following families actually exist:
 
@@ -140,6 +141,46 @@ pre-commit install
 pre-commit run --all-files
 ```
 
+## Documentation Standards
+
+Documentation lives in four places and follows one set of rules:
+
+| Location | Scope | Naming convention |
+|----------|-------|-------------------|
+| Repository root | `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `GOVERNANCE.md`, `CODE_OF_CONDUCT.md`, `RELEASE.md`, `AGENTS.md` | English is the default (`*.md`); the Chinese version is the `*_CN.md` twin |
+| `docs/` | MkDocs site (published to GitHub Pages) | Chinese is the default (`*.md`); the English version is the `*_en.md` twin |
+| `examples/`, `tests/` | Sub-project guides | English is the default (`README.md`); the Chinese version is `README_CN.md` |
+| `.github/` | Issue/PR templates, `SECURITY.md` | Bilingual in a single file |
+
+Rules for every Markdown document:
+
+- **Bilingual parity**: every page has a twin in the other language with the same heading structure. Update both in the same commit. Each twin has a language switcher near the top (line 3 in `docs/` pages and sub-project READMEs; directly below the badge block in the root READMEs): `English | [中文](<twin>)` on English pages and `[English](<twin>) | 中文` on Chinese pages. (Single-file bilingual documents such as `SECURITY.md` and the issue templates are exempt.)
+- **Headings**: exactly one level-1 heading per file; ATX style (`## Heading`); do not skip levels. English headings use Title Case (minor words such as `and`, `of`, `the` stay lowercase unless first); Chinese headings use `## 1. 标题`, `## 步骤 1：……` or plain noun phrases.
+- **Code blocks**: every fenced block declares a language (`bash`, `python`, `yaml`, `csv`; use `text` for command output, directory trees, and diagrams). Keep one blank line around headings, lists, and fences.
+- **Tables**: use leading and trailing pipes; keep the separator row in sync with the header; escape literal pipes inside cells as `\|`.
+- **Links**: prefer relative links between files in the repository; verify the target file and `#anchor` before committing. External links use `https://`.
+- **Chinese typography**: put one space between Chinese characters and Latin letters or digits (`支持 Python 3.10+`, `35 个专用子命令`), and use full-width punctuation (`，。；：（）`) in Chinese prose. Do not add spaces inside code spans, commands, paths, or quoted runtime messages.
+- **Terminology**: use the terms below consistently.
+
+| Concept | Chinese term | Notes |
+|---------|--------------|-------|
+| tip / leaf | 末端（叶） | first mention; `末端` afterwards |
+| taxon / taxa | 类群 | |
+| monophyly / monophyletic | 单系性 / 单系群（单系） | paraphyletic = 并系，polyphyletic = 复系 |
+| template | 模板 | |
+| color strip | 色带 | |
+| palette / preset | 配色方案 / 配色预设 | do not use 调色板 |
+| taxonomy | 分类学 | |
+
+`docs/contributing.md` and `docs/contributing_en.md` are the documentation-site copies of `CONTRIBUTING_CN.md` and `CONTRIBUTING.md`; when either changes, update its copy as well (only the title, language switcher, and relative links differ). `docs/index.md` and `docs/index_en.md` summarize the repository READMEs.
+
+Run the documentation checks locally before opening a pull request:
+
+```bash
+python scripts/check_docs.py
+mkdocs build --strict   # requires mkdocs and mkdocs-material
+```
+
 ## Commit Message Convention
 
 This project follows [Conventional Commits](https://www.conventionalcommits.org/). Use the format `<type>(<scope>): <summary>`, where `<type>` is one of:
@@ -153,7 +194,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 
 The scope is optional and names the affected area (e.g. `api`, `core`, `templates`, `cli`). In the examples below the leading `feat` line is an illustrative, convention-compliant subject (the current commit history contains no `feat` commits); the other three are taken from real commits:
 
-```
+```text
 feat(cli): add create-external-shape-bubble subcommand
 fix(core,api): reject duplicate tip labels; warn on retried POST uploads
 docs: add PyiTOL bioRxiv preprint citation

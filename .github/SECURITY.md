@@ -7,7 +7,7 @@ Security fixes are only applied to the latest release on PyPI.
 
 | Version | Supported |
 | ------- | --------- |
-| latest release (see [CHANGELOG.md](CHANGELOG.md)) | ✅ |
+| latest release (see [CHANGELOG.md](../CHANGELOG.md)) | ✅ |
 | older releases | ❌ |
 
 ## Reporting a Vulnerability / 报告漏洞
@@ -32,6 +32,7 @@ affected version / commit if possible.
 ## Scope / 范围
 
 Of particular interest:
+
 - CLI/模板文件解析路径（Newick/Nexus/CSV 等不可信输入的处理）；
 - API client 的凭据处理（iTOL API key 的读取、存储与传输）；
 - 任何导致数据丢失、凭据泄露或向第三方服务器意外发送用户数据的行为。

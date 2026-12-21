@@ -1,6 +1,6 @@
 # PyiTOL Documentation
 
-[中文](index.md) | English
+English | [中文](index.md)
 
 PyiTOL is a Python-based, full-pipeline automation command-line tool for iTOL (Interactive Tree Of Life) visualization.
 
@@ -20,7 +20,7 @@ PyiTOL is a Python-based, full-pipeline automation command-line tool for iTOL (I
 
 ## Core Features
 
-```
+```text
 PyiTOL Feature System:
 ├── Tree Structure
 │   ├── Collapse Clades
@@ -76,10 +76,10 @@ PyiTOL Feature System:
 ## Installation
 
 ```bash
-pip install -e .
+pip install pyitol
 ```
 
-Dependencies: Python 3.10+, typer, pandas, dendropy, numpy, requests, pydantic, PyYAML, rich, scipy
+This installs all runtime dependencies (Python 3.10+ with typer, pandas, dendropy, numpy, requests, pydantic, PyYAML, rich, scipy). To contribute to development, install from source in editable mode: `pip install -e ".[dev]"`.
 
 ## Quick Verification
 
@@ -88,3 +88,12 @@ pyitol --help
 pyitol template create --help
 pyitol taxonomy monophyly --help
 ```
+
+## Related Links
+
+- [README (English)](https://github.com/ZengZichao/PyiTOL/blob/main/README.md) / [中文说明](https://github.com/ZengZichao/PyiTOL/blob/main/README_CN.md)
+- [Changelog](https://github.com/ZengZichao/PyiTOL/blob/main/CHANGELOG.md) / [中文变更日志](https://github.com/ZengZichao/PyiTOL/blob/main/CHANGELOG_CN.md)
+- [Contributing Guide](contributing_en.md)
+- [Code of Conduct](https://github.com/ZengZichao/PyiTOL/blob/main/CODE_OF_CONDUCT.md)
+- [Governance](https://github.com/ZengZichao/PyiTOL/blob/main/GOVERNANCE.md)
+- [Issue Tracker](https://github.com/ZengZichao/PyiTOL/issues)

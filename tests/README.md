@@ -10,7 +10,7 @@ The test directory maps one-to-one onto the source package `src/pyitol/` and is 
 
 ## Directory Structure
 
-```
+```text
 tests/
 ├── conftest.py                         # globally shared fixtures (tree files, taxonomy tables, API keys, etc.)
 ├── test_concurrency.py                 # concurrency and thread-safety scenario tests

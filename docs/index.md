@@ -20,7 +20,7 @@ PyiTOL 是一个基于 Python 的 iTOL (Interactive Tree Of Life) 可视化全�
 
 ## 核心功能
 
-```
+```text
 PyiTOL 功能体系：
 ├── 树结构操作 (Tree Structure)
 │   ├── 折叠分支 (Collapse Clades)
@@ -76,10 +76,10 @@ PyiTOL 功能体系：
 ## 安装
 
 ```bash
-pip install -e .
+pip install pyitol
 ```
 
-依赖：Python 3.10+, typer, pandas, dendropy, numpy, requests, pydantic, PyYAML, rich, scipy
+该命令会安装全部运行时依赖（Python 3.10+ 及 typer、pandas、dendropy、numpy、requests、pydantic、PyYAML、rich、scipy）。如需参与开发，可在源码目录以可编辑模式安装：`pip install -e ".[dev]"`。
 
 ## 快速验证
 
@@ -88,3 +88,12 @@ pyitol --help
 pyitol template create --help
 pyitol taxonomy monophyly --help
 ```
+
+## 相关链接
+
+- [项目 README（英文）](https://github.com/ZengZichao/PyiTOL/blob/main/README.md) / [中文说明](https://github.com/ZengZichao/PyiTOL/blob/main/README_CN.md)
+- [变更日志（中文）](https://github.com/ZengZichao/PyiTOL/blob/main/CHANGELOG_CN.md) / [Changelog](https://github.com/ZengZichao/PyiTOL/blob/main/CHANGELOG.md)
+- [贡献指南](contributing.md)
+- [行为准则](https://github.com/ZengZichao/PyiTOL/blob/main/CODE_OF_CONDUCT_CN.md)
+- [项目治理](https://github.com/ZengZichao/PyiTOL/blob/main/GOVERNANCE_CN.md)
+- [Issue 追踪](https://github.com/ZengZichao/PyiTOL/issues)

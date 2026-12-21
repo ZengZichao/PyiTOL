@@ -18,7 +18,7 @@
 
 PyiTOL 在 `src/pyitol/utils/reporter.py` 的 `ERROR_CODE_TABLE` 中定义了 E001–E055 共 55 个结构化错误码；每个条目的值是二元组 `(错误标签, 中文错误描述)`，本身不带级别字段——表中所有条目都是错误型标签，没有 warning/info 之分。下表第二列就是这个元组的第一个字段（标签字符串）：E001–E005 是 Python 内置异常名；E006–E022、E052、E054、E055 与 `src/pyitol/exceptions.py` 中定义的同名异常类一致；E023–E051 与 E053 共 30 个标签在代码中并没有同名异常类，仅是本表的显示字符串（例如 E053 的 `DataSeparatorConflictError`，`src/pyitol/utils/reporter.py:62`）。描述文案在代码中只有中文一种，没有英文回退，因此下表第三列即代码内置的中文原文（未作翻译）；`get_error_message()` 找不到代码时返回 `未知错误: {code}`（`src/pyitol/utils/reporter.py:150-155`）。在 `src/pyitol/` 内真正被调用的 reporter 函数只有 `translate_itol_api_error()`（由 `src/pyitol/api/client.py:21` 引入），`get_error_message()`、`translate_error()`、`translate_errors()`、`format_result_summary()` 仅被 `tests/` 调用，因此 `[E0NN]` 形式的错误码不会出现在 `pyitol` 命令的输出里。
 
-### 基础错误 (E001–E015)
+### 基础错误（E001–E015）
 
 | 代码 | 错误标签 | 描述 |
 |------|--------|------|
@@ -38,7 +38,7 @@ PyiTOL 在 `src/pyitol/utils/reporter.py` 的 `ERROR_CODE_TABLE` 中定义了 E0
 | E014 | UploadError | 上传失败：iTOL服务器返回错误响应。 |
 | E015 | ExportError | 导出失败：iTOL渲染未完成或格式不支持。 |
 
-### 扩展错误 (E016–E030)
+### 扩展错误（E016–E030）
 
 | 代码 | 错误标签 | 描述 |
 |------|--------|------|
@@ -58,7 +58,7 @@ PyiTOL 在 `src/pyitol/utils/reporter.py` 的 `ERROR_CODE_TABLE` 中定义了 E0
 | E029 | DatasetIncompatibleError | 数据集不兼容：模板格式与树结构不匹配，请检查模板类型和数据内容。 |
 | E030 | ColumnMismatchError | 列不匹配：输入表格的列数或列名与预期不符，请检查数据文件。 |
 
-### 网络与服务错误 (E031–E040)
+### 网络与服务错误（E031–E040）
 
 | 代码 | 错误标签 | 描述 |
 |------|--------|------|
@@ -73,7 +73,7 @@ PyiTOL 在 `src/pyitol/utils/reporter.py` 的 `ERROR_CODE_TABLE` 中定义了 E0
 | E039 | AccessDeniedError | 访问被拒绝：当前API Key无权执行此操作，请检查权限配置。 |
 | E040 | EmptyFileError | 空文件错误：上传的文件内容为空，请检查文件是否损坏。 |
 
-### 文件与渲染错误 (E041–E055)
+### 文件与渲染错误（E041–E055）
 
 | 代码 | 错误标签 | 描述 |
 |------|--------|------|
@@ -95,7 +95,7 @@ PyiTOL 在 `src/pyitol/utils/reporter.py` 的 `ERROR_CODE_TABLE` 中定义了 E0
 
 术语说明：E010 与 E053 的标签 `SeparatorConflictError`、`DataSeparatorConflictError`（`src/pyitol/utils/reporter.py:18,62`）以及 `ITOL_API_ERROR_TRANSLATIONS` 的关键字 `"separator conflict"`（`src/pyitol/utils/reporter.py:99`）用的是 "separator"，三处对应的中文描述也都写作"分隔符冲突：…"；而校验器的 V005 常量名为 `DELIMITER_CONFLICT`（`src/pyitol/core/validator.py:80`），英文文案是 `Delimiter conflict: row {0}, column '{1}' contains '{2}': {3}`（`src/pyitol/core/validator.py:135`）、中文文案是 `分隔符冲突: 行 {0}, 列 '{1}' 的值包含 '{2}': {3}`（`src/pyitol/core/validator.py:109`），由 `check_delimiter_conflict()` 产生（`src/pyitol/core/validator.py:360-388`）。这是两个模块各自的两套文案，不应互相替换。
 
-## 验证错误 (V001-V024)
+## 验证错误（V001–V024）
 
 验证消息由 `src/pyitol/core/validator.py` 产生，本身不是异常类，而是作为 `validate` 命令的输出信息。文案来自双语字典 `_ERROR_MESSAGES` 的 `"zh"` / `"en"` 两个子表（`src/pyitol/core/validator.py:103-156`）：默认语言是中文（`src/pyitol/core/validator.py:158-160`），语言由 `set_error_language()` 按线程切换（`src/pyitol/core/validator.py:174-181`），传入未知语言时同样回退到中文而不是英文（`src/pyitol/core/validator.py:166`）。包内没有任何代码调用 `set_error_language()`，CLI 选项和配置文件也不提供语言开关，因此命令行用户看到的始终是下表中的中文原文；英文文案只有在 Python 代码里显式调用 `set_error_language("en")` 后才会输出。ERROR/CRITICAL 级消息会让 `pyitol validate` 以退出码 3 结束（`src/pyitol/cli/main.py:399-404`）；`TemplateValidator.raise_if_errors()` 抛出的 `TemplateValidationError` 则映射到退出码 2（`src/pyitol/cli/main.py:1228-1232`）。下表描述列即代码内置的中文文案原文，其中 `{0}`、`{1}` 等为运行时填充的占位符。
 
@@ -148,11 +148,13 @@ PyiTOL 在 `src/pyitol/utils/reporter.py` 的 `ERROR_CODE_TABLE` 中定义了 E0
 ## 常见错误场景
 
 ### "Tree file not found" (E001/V012)
+
 - 检查文件路径拼写
 - 确认文件存在于指定位置
 - 建议使用绝对路径
 
 ### "Multiple trees detected"（告警，按策略处理）
+
 - 检测到多棵树时，`load_tree()` 先以 WARNING 输出每棵树的摘要，再按其 `multi_tree` 形参指定的策略处理，不必然以错误码退出（`src/pyitol/core/parser.py:216-249`）。命令行目前只有 `taxonomy monophyly` 与 `taxonomy check-and-style` 声明 `--multi-tree-mode`，且两者都不转发该值；其余命令以源码内硬编码的策略调用库函数：
   - `ask`：默认。非交互终端自动回退到 `first`；交互终端下抛出 `TreeParseError` 并列出可选策略（退出码 3）
   - `first`：仅使用第一棵树
@@ -160,32 +162,39 @@ PyiTOL 在 `src/pyitol/utils/reporter.py` 的 `ERROR_CODE_TABLE` 中定义了 E0
   - `split`：分别处理所有树（代码内部等价别名 `all`）
 
 ### "Taxon is not monophyletic" (WARNING)
+
 - 类群成员未形成单系群（clade）
 - 检查分类学分配是否正确
 - 在 `template create-collapse` 中，非单系群打印为 `WARN` 并跳过（`src/pyitol/cli/template_treeops.py:233`），加 `--strict` 才以退出码 1 终止（`src/pyitol/cli/template_treeops.py:246-247`）
 - 在 `taxonomy` 的类群操作中，并系群/复系群会直接以退出码 1 终止（`src/pyitol/cli/taxonomy_cmd.py:867-882`）
 
 ### "Duplicate sequence IDs" (ERROR)
+
 - 在 FASTA 文件中重命名重复序列
 - 确保所有序列 ID 唯一
 
 ### "Negative branch lengths" (CRITICAL, exit 3)
+
 - 重新检查树构建方法
 - 树文件可能已损坏
 
 ### "Malicious characters detected" (ERROR)
+
 - 节点名称包含控制字符或双向文本覆盖符
 - 清理输入数据
 
 ### "Circular dependency in taxonomy" (ERROR)
+
 - 分类表格中存在冲突条目（如 A→B 且 B→A）
 - 检查分类学分配的一致性
 
 ### "Empty file" (CRITICAL)
+
 - 输入文件大小为 0 字节
 - 检查文件是否正确传输/创建
 
 ### "No API key provided" (E013)
+
 - 通过命令行 `--api-key` 传入
 - 设置环境变量 `ITOL_API_KEY`
 - 创建 `.itolapi.key` 文件，内容为纯文本 API Key
@@ -198,7 +207,8 @@ pyitol self-test
 ```
 
 `pyitol self-test` 共执行 20 项检查：8 个依赖库 + 8 个内部模块 + 4 项功能自检（`src/pyitol/cli/main.py:1033-1184`）。输出示例（括号内的版本号按实际安装显示）：
-```
+
+```text
   PyiTOL Self-Test Results
   =======================================================
   [PASS] Import typer (v0.x.x)

@@ -11,6 +11,34 @@ English | [中文](README_CN.md)
 
 **PyiTOL** is a Python CLI tool for automating phylogenetic tree visualization on the **iTOL (Interactive Tree Of Life)** platform.
 
+## Contents
+
+- [Features](#features)
+- [Installation](#installation)
+- [Quick Start](#quick-start)
+- [Example Data](#example-data)
+- [Taxonomy & Monophyly Analysis](#taxonomy--monophyly-analysis)
+- [Template Examples](#template-examples)
+- [Tree File Operations](#tree-file-operations)
+- [Utility Tools](#utility-tools)
+- [Learning from Existing Templates](#learning-from-existing-templates)
+- [Configuration File Management](#configuration-file-management)
+- [Workflow](#workflow)
+- [Color-Blind Friendly Palettes](#color-blind-friendly-palettes)
+- [Session Snapshots & Reproducibility](#session-snapshots--reproducibility)
+- [Large-Scale Data Handling](#large-scale-data-handling)
+- [Output File Management](#output-file-management)
+- [Graceful Interrupt](#graceful-interrupt)
+- [Error Codes](#error-codes)
+- [CLI Overview](#cli-overview)
+- [Project Structure](#project-structure)
+- [Documentation](#documentation)
+- [Contributing](#contributing)
+- [Dependency Licenses](#dependency-licenses)
+- [Citation](#citation)
+- [Contact & Support](#contact--support)
+- [License](#license)
+
 ## Features
 
 ### Core Features
@@ -49,7 +77,7 @@ pyitol template create-collapse --taxon Proteobacteria --rank Phylum \
   --taxonomy tax.csv --tree tree.nwk -o collapse.txt
 ```
 
-### Real-time Logging
+### Real-Time Logging
 
 - Stream output, no buffering, direct `sys.stdout` write with `flush`
 - ISO8601 timestamps: `2025-03-21T10:15:30.123 | INFO     | message`
@@ -82,11 +110,12 @@ pyitol validate --tree tree.nwk --alphabet DNA
 ```
 
 Validation includes:
+
 - Trees: bracket balance, negative branch lengths (CRITICAL), empty names (ERROR), duplicate tips (ERROR), multi-root (ERROR)
 - Sequences: alphabet detection (DNA/RNA/protein), ID uniqueness, length consistency
 - Adversarial protection: malicious characters (control/bidi), circular dependencies, empty files
 
-### Self-test Mode
+### Self-Test Mode
 
 ```bash
 # Run self-test: verify dependencies, sample parsing, monophyly logic
@@ -94,6 +123,7 @@ pyitol self-test
 ```
 
 Outputs `[PASS]/[FAIL]` table verifying:
+
 - Third-party dependency imports and versions
 - Internal module imports
 - Newick tree parsing
@@ -123,11 +153,17 @@ cd PyiTOL
 pip install -e ".[dev]"
 ```
 
-Install optional dependencies (memory monitoring):
+Install optional dependencies as needed:
 
 ```bash
-pip install pyitol[memory]
+# Memory-usage logging with --verbose
+pip install "pyitol[memory]"
+
+# Excel (.xlsx) workbook support
+pip install "pyitol[excel]"
 ```
+
+Available extras: `memory` (psutil), `excel` (openpyxl), `dev` (pytest, pytest-cov, ruff, mypy).
 
 ### Docker Deployment
 
@@ -158,13 +194,14 @@ pyitol self-test
 ```
 
 Expected output:
-```
+
+```text
 pyitol 1.0.3
 license: MIT
 ...
 ```
 
-```
+```text
   PyiTOL Self-Test Results
   =======================================================
   [PASS] Import typer (v0.25.1)
@@ -173,56 +210,6 @@ license: MIT
   [PASS] Monophyly detection (G1=mono, G2=mono)
   ...
   All checks passed.
-```
-
-## Example Data
-
-The project ships example data under `examples/data/`:
-
-| File | Description |
-|------|-------------|
-| `synthetic_130tips.nwk` | Synthetic phylogenetic tree with 130 tips |
-| `synthetic_130tips_taxonomy.csv` | Corresponding taxonomy table (Phylum → Genus) |
-| `synthetic_130tips_amr.csv` | Synthetic antimicrobial resistance gene data |
-| `synthetic_130tips_auto_taxonomy.csv` | Auto-extracted taxonomy table |
-| `synthetic_130tips_enriched.csv` | Enriched analysis data |
-| `synthetic_32tips.nwk` | Synthetic 32-tip tree for monophyly tests |
-| `synthetic_32tips_taxonomy.csv` | Corresponding taxonomy table |
-| `synthetic_32tips_auto_taxonomy.csv` | Auto-extracted taxonomy table |
-| `synthetic_32tips_enriched.csv` | Enriched analysis data |
-| `synthetic_4096tips.nwk` | Large synthetic tree with 4096 tips (stress testing) |
-| `synthetic_4096tips_taxonomy.csv` | Corresponding taxonomy table |
-| `synthetic_4096tips_traits.csv` | Trait data |
-| `synthetic_5000tips.nwk` | Large synthetic tree with 5000 tips (stress testing) |
-| `synthetic_5000tips_taxonomy.csv` | Corresponding taxonomy table |
-| `synthetic_5000tips_traits.csv` | Trait data |
-
-Quick trial with the example data:
-
-```bash
-# Show tree info
-pyitol tree info --tree examples/data/synthetic_130tips.nwk
-
-# Validate input files
-pyitol validate --tree examples/data/synthetic_130tips.nwk \
-  --taxonomy examples/data/synthetic_130tips_taxonomy.csv
-
-# Generate a color-strip template
-pyitol template create color-strip \
-  --tree examples/data/synthetic_130tips.nwk \
-  --taxonomy examples/data/synthetic_130tips_taxonomy.csv \
-  --column Phylum -o phylum_strip.txt
-
-# Check monophyly
-pyitol taxonomy monophyly \
-  --tree examples/data/synthetic_32tips.nwk \
-  --taxonomy examples/data/synthetic_32tips_taxonomy.csv \
-  --rank Genus -o monophyly.csv
-
-# Extract taxonomy from tip names
-pyitol taxonomy extract-from-names \
-  --tree examples/data/synthetic_130tips.nwk \
-  --format auto -o extracted_taxonomy.csv
 ```
 
 ## Quick Start
@@ -260,7 +247,8 @@ pyitol --version
 ```
 
 Output example:
-```
+
+```text
 pyitol 1.0.3
 license: MIT
 date: 2026-08-26
@@ -331,6 +319,58 @@ pyitol task upload-and-export \
   --parameter background=ffffff
 ```
 
+## Example Data
+
+The project ships example data under `examples/data/`:
+
+| File | Description |
+|------|-------------|
+| `synthetic_130tips.nwk` | Synthetic phylogenetic tree with 130 tips |
+| `synthetic_130tips_taxonomy.csv` | Corresponding taxonomy table (Phylum → Genus) |
+| `synthetic_130tips_amr.csv` | Synthetic antimicrobial resistance gene data |
+| `synthetic_130tips_auto_taxonomy.csv` | Auto-extracted taxonomy table |
+| `synthetic_130tips_enriched.csv` | Enriched analysis data |
+| `synthetic_32tips.nwk` | Synthetic 32-tip tree for monophyly tests |
+| `synthetic_32tips_taxonomy.csv` | Corresponding taxonomy table |
+| `synthetic_32tips_auto_taxonomy.csv` | Auto-extracted taxonomy table |
+| `synthetic_32tips_enriched.csv` | Enriched analysis data |
+| `synthetic_4096tips.nwk` | Large synthetic tree with 4096 tips (stress testing) |
+| `synthetic_4096tips_taxonomy.csv` | Corresponding taxonomy table |
+| `synthetic_4096tips_traits.csv` | Trait data |
+| `synthetic_5000tips.nwk` | Large synthetic tree with 5000 tips (stress testing) |
+| `synthetic_5000tips_taxonomy.csv` | Corresponding taxonomy table |
+| `synthetic_5000tips_traits.csv` | Trait data |
+
+In addition, GTDB r232 reference subsets (Bacteria `bac120` and Archaea `ar53`) are bundled under `data/gtdb_r232/`, including trees, taxonomy tables, precomputed genus-level monophyly results, and color-strip templates. Three Jupyter tutorials live under `notebooks/`.
+
+Quick trial with the example data:
+
+```bash
+# Show tree info
+pyitol tree info --tree examples/data/synthetic_130tips.nwk
+
+# Validate input files
+pyitol validate --tree examples/data/synthetic_130tips.nwk \
+  --taxonomy examples/data/synthetic_130tips_taxonomy.csv
+
+# Generate a color-strip template
+pyitol template create color-strip \
+  --tree examples/data/synthetic_130tips.nwk \
+  --taxonomy examples/data/synthetic_130tips_taxonomy.csv \
+  --column Phylum -o phylum_strip.txt
+
+# Check monophyly
+pyitol taxonomy monophyly \
+  --tree examples/data/synthetic_32tips.nwk \
+  --taxonomy examples/data/synthetic_32tips_taxonomy.csv \
+  --rank Genus -o monophyly.csv
+
+# Extract taxonomy from tip names
+pyitol taxonomy extract-from-names \
+  --tree examples/data/synthetic_130tips.nwk \
+  --format auto -o extracted_taxonomy.csv
+```
+
 ## Taxonomy & Monophyly Analysis
 
 ### Extract Taxonomy from Tip Names
@@ -388,6 +428,7 @@ pyitol taxonomy check-and-style \
 ```
 
 Supported styling types:
+
 - `color-branch`: branch coloring
 - `highlight`: label background highlighting
 - `color-strip`: outer color strip
@@ -462,7 +503,8 @@ PyiTOL generates plain text template files that can be directly uploaded to iTOL
 | Session snapshots (`.yaml`) | YAML | Operation history, supports `replay` |
 
 Template file structure:
-```
+
+```text
 DATASET_COLORSTRIP
 SEPARATOR TAB
 DATASET_LABEL Phylum
@@ -541,6 +583,7 @@ pyitol --config pyitol.yaml template create color-strip \
 ```
 
 Example configuration file (`pyitol.yaml`):
+
 ```yaml
 tree: examples/data/synthetic_130tips.nwk
 taxonomy: examples/data/synthetic_130tips_taxonomy.csv
@@ -553,7 +596,7 @@ The project root provides a `config.example.yaml` template documenting all confi
 
 ## Workflow
 
-```
+```text
 ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
 │ Input Files │     │  Taxonomy   │     │  Templates  │
 │             │     │   Parsing   │     │ Generation  │
@@ -603,7 +646,7 @@ pyitol replay --session session.yaml
 pyitol replay --session session.yaml --dry-run
 ```
 
-## Large-scale Data Handling
+## Large-Scale Data Handling
 
 ```bash
 # Low memory mode (for large datasets)
@@ -637,6 +680,7 @@ pyitol template create color-strip --tree tree.nwk -o output.txt --no-clobber
 ## Graceful Interrupt
 
 Press `Ctrl+C` to gracefully terminate:
+
 - Outputs current processing progress
 - Closes all open file handles
 - Deletes incomplete temporary files
@@ -656,7 +700,7 @@ See [Error Codes Documentation](docs/error_codes_en.md) for details.
 
 ## CLI Overview
 
-```
+```text
 pyitol
 ├── --version             Display version, Git hash and dependency versions
 ├── --verbose             Enable verbose logging
@@ -697,44 +741,63 @@ pyitol
 
 ## Project Structure
 
-```
+```text
 PyiTOL/
 ├── src/pyitol/                 Source code
-│   ├── api/                    iTOL API client
-│   ├── cli/                    CLI command definitions
-│   ├── core/                   Core algorithms (parser, monophyly, taxonomy)
-│   ├── templates/              Template generators and schema definitions
-│   └── utils/                  Utility functions (color, I/O, session, logging, shutdown)
+│   ├── api/                    iTOL API client (retry, error translation)
+│   ├── cli/                    CLI command definitions (Typer)
+│   ├── core/                   Core algorithms (parser, taxonomy, monophyly, validator)
+│   ├── templates/              Template generators, schemas, and presets
+│   └── utils/                  Utilities (color, I/O, session, logging, shutdown)
 ├── tests/                      Test suite (1500+ tests)
-│   ├── data/                   Test data files
-│   ├── core/                   Core algorithm tests
+│   ├── api/                    API client tests
 │   ├── cli/                    CLI command tests
+│   ├── core/                   Core algorithm tests
 │   ├── templates/              Template system tests
 │   ├── utils/                  Utility function tests
-│   └── api/                    API client tests
+│   └── data/                   Test data files
 ├── examples/
-│   └── data/                   Demo data files
-├── docs/                       Documentation
-│   ├── cli_en.md               CLI reference
-│   ├── api_en.md               API guide
-│   ├── error_codes_en.md       Error codes reference
-│   └── tutorials/              Tutorials
-│       ├── quickstart_en.md    Quick start guide
-│       ├── templates_en.md     Template type overview
-│       └── taxonomy_en.md      Taxonomy analysis tutorial
-├── benchmarks/                 Performance benchmarks
-└── pyproject.toml              Project configuration
+│   ├── api_demos/              API usage demos
+│   ├── template_demos/         Template generation demos
+│   └── data/                   Synthetic trees, taxonomy tables, and traits
+├── benchmarks/                 Scalability, accuracy, and iTOL acceptance benchmarks
+├── data/gtdb_r232/             Bundled GTDB r232 reference subsets
+├── notebooks/                  Jupyter notebook tutorials
+├── scripts/                    Helper scripts (taxonomy extraction, cross-validation, docs checks)
+├── docs/                       MkDocs documentation site (Chinese / English)
+│   ├── cli.md, cli_en.md       CLI reference
+│   ├── api.md, api_en.md       API guide
+│   ├── templates-reference.md, templates-reference_en.md
+│   ├── error_codes.md, error_codes_en.md
+│   ├── troubleshooting.md, troubleshooting_en.md
+│   └── tutorials/              Quick start, templates, and taxonomy tutorials
+├── .github/                    CI, release, and issue templates
+├── config.example.yaml         Annotated configuration template
+├── mkdocs.yml                  Documentation site configuration
+├── Dockerfile                  Container image definition
+└── pyproject.toml              Packaging and tool configuration
 ```
 
 ## Documentation
+
+Full documentation (English and Chinese) is published at <https://zengzichao.github.io/PyiTOL/>. Key pages:
 
 - [Quick Start Guide](docs/tutorials/quickstart_en.md)
 - [Template Type Overview](docs/tutorials/templates_en.md)
 - [Taxonomy Analysis Tutorial](docs/tutorials/taxonomy_en.md)
 - [CLI Reference](docs/cli_en.md)
+- [Template Subcommand Reference](docs/templates-reference_en.md)
 - [API Guide](docs/api_en.md)
 - [Error Codes Reference](docs/error_codes_en.md)
-- [Contributing](CONTRIBUTING.md)
+- [Troubleshooting Guide](docs/troubleshooting_en.md)
+- [Contributing Guide](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+
+Chinese documentation: [README_CN.md](README_CN.md) and [docs/index.md](docs/index.md).
+
+## Contributing
+
+Contributions of code, documentation, and bug reports are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, coding and documentation standards, commit conventions, and pull request process. All participants are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md); project decision-making is described in [GOVERNANCE.md](GOVERNANCE.md).
 
 ## Dependency Licenses
 

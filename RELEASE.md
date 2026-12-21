@@ -3,6 +3,7 @@
 English | [中文](RELEASE_CN.md)
 
 This runbook covers the full "GitHub release + PyPI release" workflow. The current repository already has:
+
 - an initial commit `c8220f1`, with releases published up to the latest tag `v1.0.3` (at that tag `setuptools_scm` derives version `1.0.3`; a working tree holding commits after it derives `1.0.4.devN+g…` instead);
 - `.github/workflows/publish.yml`: pushing a `v*` tag automatically builds and publishes to PyPI (Trusted Publishing / OIDC, no token required);
 - repository-wide links already point to the live repository `https://github.com/ZengZichao/PyiTOL`
@@ -17,14 +18,17 @@ This runbook covers the full "GitHub release + PyPI release" workflow. The curre
 ## 0. Pre-release checks (must be completed)
 
 ### 0.1 Handle the `/discussions` link
+
 If README / README_CN contain a `…/discussions` link, enable **Discussions** under the repository **Settings -> General -> Features**, otherwise it returns 404. If you do not want Discussions, simply delete that link.
 
 ### 0.2 Clean local build verification
+
 ```bash
 rm -rf build dist src/pyitol.egg-info src/pyitol/_version.py
 python -m build
 twine check dist/*        # validate sdist / wheel metadata
 ```
+
 If `twine` / `build` are not installed: `pip install build twine`.
 
 ---
@@ -32,10 +36,12 @@ If `twine` / `build` are not installed: `pip install build twine`.
 ## 1. Path A: private verification -> make public (recommended)
 
 ### 1.1 Create a **private** repository on GitHub
+
 - Repository name `PyiTOL` (the name every link in this repository uses; the PyPI distribution name remains the lowercase `pyitol`); do **not** check "Initialize with README / .gitignore / License" (the local history is already complete).
 - Note the repository URL: `https://github.com/ZengZichao/PyiTOL.git`
 
 ### 1.2 Push `main` (do **not** push tags yet)
+
 ```bash
 git branch -M main
 git remote add origin https://github.com/ZengZichao/PyiTOL.git
@@ -43,6 +49,7 @@ git push -u origin main          # push only main, not the tags
 ```
 
 ### 1.3 Verify while still private
+
 - Open the repository **Actions** page and confirm CI (`ci.yml`) passes.
 - Run the local functional self-check:
   ```bash
@@ -53,6 +60,7 @@ git push -u origin main          # push only main, not the tags
 - At this point the repository is still Private and invisible to others, so you can safely inspect the code, secrets, and logs.
 
 ### 1.4 Configure the Trusted Publisher on PyPI (one-time)
+
 1. Register / log in at https://pypi.org
 2. **Account settings -> Publishing -> Add a new trusted publisher**:
    - PyPI project name: `pyitol`
@@ -63,13 +71,16 @@ git push -u origin main          # push only main, not the tags
 3. Save. **The repository can publish even while Private**, since the Trusted Publisher does not depend on visibility — so before step 1.5 flips it to public, as long as you do not push a tag, nothing is accidentally published.
 
 ### 1.5 Switch to public
+
 Repository **Settings -> General -> Danger Zone -> Change repository visibility -> Make public**.
 The history, existing tags, and the current version `v1.0.3` are all preserved, with zero migration.
 
 ### 1.6 Final release (last step: push the tag)
+
 ```bash
 git push origin --tags        # push v* tag -> triggers publish.yml -> publishes to PyPI
 ```
+
 - Watch the **Actions** page to see whether `Publish to PyPI` succeeds.
 - `publish.yml` only builds and publishes to PyPI — **nothing in CI creates a GitHub Release**, and pushing a tag does not create one either. If you want a Release (Zenodo requires one), create it explicitly with `gh release create`, as shown in 4.2.
 
@@ -86,6 +97,7 @@ rm -rf build dist
 python -m build
 twine upload --repository testpypi dist/*     # Enter TestPyPI username(__token__)/password(token) when prompted
 ```
+
 - The dry run validates the "packaging + upload" path; the real release still goes through the GitHub Actions in 1.6 (Trusted Publishing).
 - Optional: you can also configure a Trusted Publisher in the TestPyPI console and rehearse via Actions with `git tag -a v0.0.0-test ...`, but local `twine` is simpler.
 
@@ -107,12 +119,14 @@ twine upload --repository testpypi dist/*     # Enter TestPyPI username(__token_
 ## 4. Zenodo DOI (paper citation)
 
 ### 4.1 One-time setup (web console)
+
 1. Log in at https://zenodo.org (logging in with your GitHub account is recommended).
 2. **Settings -> GitHub -> Connect GitHub account** (or "Sync now") to sync your repository list.
 3. Find `ZengZichao/PyiTOL` and flip the **Enable** switch on.
 4. The repository root already contains `.zenodo.json` (title / authors / ORCID / license / keywords, read automatically by Zenodo when archiving), so no extra configuration is needed.
 
 ### 4.2 Triggering and verification
+
 - Each time a GitHub **Release** is published, Zenodo automatically captures a repository snapshot and mints a DOI (within about one minute; visible on the Zenodo record page).
 - WARNING: Zenodo responds only to a **Release**, not to a tag push. Pushing a tag on GitHub does not automatically create a Release, so create one explicitly:
   ```bash
@@ -125,6 +139,7 @@ twine upload --repository testpypi dist/*     # Enter TestPyPI username(__token_
   ```
 
 ### 4.3 DOI semantics
+
 - **Version DOI** (one per Release): `10.5281/zenodo.<id>`, pointing to that specific snapshot.
 - **Concept DOI** (the whole software series, version-independent): `10.5281/zenodo.<conceptid>`, always resolving to the latest version.
 - v1.0.0 first release: version DOI `10.5281/zenodo.22043046`, concept DOI `10.5281/zenodo.22043045`.
@@ -156,6 +171,7 @@ If you would rather first validate the code in a separate independent private re
 git remote add public https://github.com/ZengZichao/PyiTOL.git
 git push --mirror public
 ```
+
 Afterwards, still run 1.4 (register the public repository as the Trusted Publisher) -> 1.6 to trigger the release.
 
 > Path A (change visibility) is less effort and involves no migration; it is the recommended default.
