@@ -46,7 +46,8 @@ def main() -> None:
         print("  2. Pass api_key='your-key' to ITOLAPIClient()")
         sys.exit(1)
 
-    print(f"API key loaded: {client.api_key[:4]}...{client.api_key[-4:]}")
+    # Never print any part of the API key, even a masked excerpt.
+    print("API key loaded.")
     print(f"Uploading tree: {TREE_FILE}")
 
     try:

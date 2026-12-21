@@ -28,6 +28,8 @@
   `--multi-tree-mode` / `--palette` / `--wait` 的适用范围、多根节点的严重级别
   （ERROR 而非 CRITICAL）、模板数量口径（33 种类型、34 个专用子命令），
   以及 README、CLI、API、故障排查与教程各页的翻译漂移。
+- **示例**：基础上传示例不再打印 API key 的前后各 4 位字符，消除 CodeQL
+  `py/clear-text-logging-sensitive-data` 告警。
 - **示例**：API 与模板示例不再于导出前轮询 `query_status()`。iTOL 未提供就绪状态接口，
   且每次 `query_status()` 调用都会触发一次完整 SVG 导出，因此示例改为一次固定等待，
   与 `ITOLAPIClient.upload_and_export()` 的行为一致；基础上传示例同时显式传入
