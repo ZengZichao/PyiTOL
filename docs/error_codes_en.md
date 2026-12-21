@@ -1,6 +1,6 @@
 # PyiTOL Error Codes Reference
 
-[中文](error_codes.md) | English
+English | [中文](error_codes.md)
 
 ## Exit Codes
 
@@ -95,7 +95,7 @@ PyiTOL defines 55 structured error codes (E001–E055) in the `ERROR_CODE_TABLE`
 
 Terminology note: the labels `SeparatorConflictError` and `DataSeparatorConflictError` of E010 and E053 (`src/pyitol/utils/reporter.py:18,62`) and the `ITOL_API_ERROR_TRANSLATIONS` keyword `"separator conflict"` (`src/pyitol/utils/reporter.py:99`) all use the word "separator", and the Chinese descriptions attached to those three entries likewise open with the phrase equivalent to "separator conflict"; validation code V005 is different: its constant is named `DELIMITER_CONFLICT` (`src/pyitol/core/validator.py:80`), its English text is `Delimiter conflict: row {0}, column '{1}' contains '{2}': {3}` (`src/pyitol/core/validator.py:135`), and its Chinese counterpart (`src/pyitol/core/validator.py:109`) is the same message rendered with the word equivalent to "separator" instead of "delimiter"; V005 is produced by `check_delimiter_conflict()` (`src/pyitol/core/validator.py:360-388`). These are two independent sets of strings from two modules and must not be substituted for one another.
 
-## Validation Errors (V001-V024)
+## Validation Errors (V001–V024)
 
 Validation messages are produced by `src/pyitol/core/validator.py`; they are not exception classes but output lines of the `validate` command. Their texts come from the bilingual dictionary `_ERROR_MESSAGES`, which has a `"zh"` and an `"en"` sub-dictionary (`src/pyitol/core/validator.py:103-156`). The default language is Chinese (`src/pyitol/core/validator.py:158-160`); the language is switched per thread by `set_error_language()` (`src/pyitol/core/validator.py:174-181`), and an unknown language falls back to Chinese, not to English (`src/pyitol/core/validator.py:166`). Nothing in the package calls `set_error_language()`, and neither the CLI options nor the config file expose a language switch, so command-line users always see the Chinese texts; the English texts are only emitted when Python code explicitly calls `set_error_language("en")`. ERROR- and CRITICAL-level messages make `pyitol validate` exit with code 3 (`src/pyitol/cli/main.py:399-404`), while the `TemplateValidationError` raised by `TemplateValidator.raise_if_errors()` maps to exit code 2 (`src/pyitol/cli/main.py:1228-1232`). The Description column below is the verbatim English message text from `_ERROR_MESSAGES["en"]`, where `{0}`, `{1}`, etc. are placeholders filled in at runtime.
 
@@ -148,11 +148,13 @@ Log levels are printed in full and right-padded with spaces to a width of 9 char
 ## Common Error Scenarios
 
 ### "Tree file not found" (E001/V012)
+
 - Check the file path spelling
 - Confirm the file exists at the specified location
 - Using absolute paths is recommended
 
 ### "Multiple trees detected" (warning, handled by strategy)
+
 - When multiple trees are detected, `load_tree()` first logs a WARNING with a per-tree summary and then applies the strategy given by its own `multi_tree` parameter; it does not necessarily exit with an error code (`src/pyitol/core/parser.py:216-249`). On the CLI only `taxonomy monophyly` and `taxonomy check-and-style` declare `--multi-tree-mode`, and neither forwards it; every other command calls the library with a hard-coded strategy:
   - `ask`: default; in a non-interactive terminal it automatically falls back to `first`, while in an interactive terminal it raises `TreeParseError` listing the available strategies (exit code 3)
   - `first`: use only the first tree
@@ -160,32 +162,39 @@ Log levels are printed in full and right-padded with spaces to a width of 9 char
   - `split`: process all trees separately (internal equivalent alias: `all`)
 
 ### "Taxon is not monophyletic" (WARNING)
+
 - The members of the taxon do not form a single clade
 - Check whether the taxonomic assignment is correct
 - In `template create-collapse` the non-monophyletic taxon is printed as `WARN` and skipped (`src/pyitol/cli/template_treeops.py:233`); only `--strict` terminates with exit code 1 (`src/pyitol/cli/template_treeops.py:246-247`)
 - In the `taxonomy` cluster operations, paraphyletic and polyphyletic taxa terminate directly with exit code 1 (`src/pyitol/cli/taxonomy_cmd.py:867-882`)
 
 ### "Duplicate sequence IDs" (ERROR)
+
 - Rename duplicate sequences in the FASTA file
 - Ensure all sequence IDs are unique
 
 ### "Negative branch lengths" (CRITICAL, exit 3)
+
 - Re-check the tree building method
 - The tree file may be corrupted
 
 ### "Malicious characters detected" (ERROR)
+
 - Node names contain control characters or bidirectional text override characters
 - Clean the input data
 
 ### "Circular dependency in taxonomy" (ERROR)
+
 - There are conflicting entries in the taxonomy table (e.g., A→B and B→A)
 - Check the consistency of taxonomic assignments
 
 ### "Empty file" (CRITICAL)
+
 - The input file size is 0 bytes
 - Check whether the file was transferred/created correctly
 
 ### "No API key provided" (E013)
+
 - Pass it in via the command line `--api-key`
 - Set the environment variable `ITOL_API_KEY`
 - Create a `.itolapi.key` file containing the plain-text API Key
@@ -198,7 +207,8 @@ pyitol self-test
 ```
 
 `pyitol self-test` runs 20 checks in total: 8 dependency libraries + 8 internal modules + 4 functional checks (`src/pyitol/cli/main.py:1033-1184`). Example output (the version numbers in parentheses reflect what is actually installed):
-```
+
+```text
   PyiTOL Self-Test Results
   =======================================================
   [PASS] Import typer (v0.x.x)

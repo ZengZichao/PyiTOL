@@ -1,6 +1,6 @@
 # Template Generation Tutorial
 
-[中文](templates.md) | English
+English | [中文](templates.md)
 
 PyiTOL supports 33 template types under the iTOL v7 specification (created via the unified entry `template create <type>`). In addition, `external-shape-bubble` (bubble external shape, a variant of `external-shape`) is not covered by the unified entry and can only be created through the dedicated subcommand `pyitol template create-external-shape-bubble`. The 33 unified-entry types plus the `external-shape-bubble` variant correspond to 34 dedicated `create-*` subcommands, 33 of which map one-to-one onto the unified entry: for example, `pyitol template create arrow` and `pyitol template create-arrow` are interchangeable, so you may use whichever style you prefer. The defaults applied when an option is omitted, however, are not the same: the unified entry shares one generic set of defaults across all types, while each dedicated subcommand carries defaults tuned for its own type (for gradient, `--strip-width` defaults to 50 through the unified entry but 25 through `create-gradient`; for boxplot, `--width` defaults to 1000 versus 1500; for connections, `--color` defaults to `#ff0000` versus `#e64b35`). Pass those options explicitly when you need identical output.
 
@@ -443,7 +443,7 @@ pyitol template create color-strip \
 
 Queryable preset names: `nature`, `cell`, `colorblind`
 
-## Related documents
+## Related Documents
 
 - [Template Subcommand Reference](../templates-reference_en.md): full options and examples for all 34 dedicated `create-*` subcommands.
 - [CLI Reference](../cli_en.md): command overview, the unified `template create` entry, global options, and exit codes.

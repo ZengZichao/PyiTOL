@@ -21,6 +21,7 @@
 ## 开发环境配置
 
 **前置条件：**
+
 - Python 3.10 或更高版本
 - Git
 
@@ -45,7 +46,7 @@ pre-commit install
 
 ## 项目结构
 
-```
+```text
 src/pyitol/
 ├── __main__.py             # python -m pyitol 入口
 ├── exceptions.py           # 各包共享的异常层次结构
@@ -79,7 +80,7 @@ src/pyitol/
 │   ├── generator.py        # 模板生成器（32 个类型专属 generate_* 写出函数 + generate_template）
 │   ├── learner.py          # 反向解析器（模板文件 -> 结构化字典）
 │   ├── schemas/            # Schema 类（base、annotations、datasets_simple、datasets_advanced、tree_structure）+ presets.py
-│   └── presets/            # 调色板（nature、cell、colorblind）
+│   └── presets/            # 配色预设（nature、cell、colorblind）
 └── utils/                  # 工具函数
     ├── session.py          # 会话快照
     ├── reporter.py         # iTOL API 错误翻译（仅中文）
@@ -142,6 +143,46 @@ pre-commit install
 pre-commit run --all-files
 ```
 
+## 文档规范
+
+文档分布在四处，遵循同一套规范：
+
+| 位置 | 范围 | 命名约定 |
+|------|------|----------|
+| 仓库根目录 | `README.md`、`CONTRIBUTING.md`、`CHANGELOG.md`、`GOVERNANCE.md`、`CODE_OF_CONDUCT.md`、`RELEASE.md`、`AGENTS.md` | 英文为默认（`*.md`），中文为 `*_CN.md` 对应页 |
+| `docs/` | MkDocs 文档站（发布至 GitHub Pages） | 中文为默认（`*.md`），英文为 `*_en.md` 对应页 |
+| `examples/`、`tests/` | 子目录说明 | 英文为默认（`README.md`），中文为 `README_CN.md` |
+| `.github/` | Issue / PR 模板、`SECURITY.md` | 单文件内双语并列 |
+
+所有 Markdown 文档的通用规则：
+
+- **双语对等**：每个页面都有另一语言的对应页，且标题层级结构一致；两者须在同一次提交中同步更新。每个对应页顶部均有语言切换链接（`docs/` 页面与子目录 README 位于第 3 行，仓库根 README 位于徽章区之后）：英文页为 `English | [中文](<对应页>)`，中文页为 `[English](<对应页>) | 中文`。（`SECURITY.md` 与 Issue 模板等单文件双语文档不受此限。）
+- **标题**：每个文件仅有一个一级标题；使用 ATX 语法（`## 标题`）；不跳级。英文标题采用 Title Case（`and`、`of`、`the` 等虚词不在句首时小写）；中文标题使用 `## 1. 标题`、`## 步骤 1：……` 或名词短语。
+- **代码块**：每个围栏代码块都必须标注语言（`bash`、`python`、`yaml`、`csv`；命令输出、目录树与示意图用 `text`）。标题、列表与代码块前后各留一个空行。
+- **表格**：表格行首尾均加竖线；分隔行与表头列数一致；单元格内的字面竖线写作 `\|`。
+- **链接**：仓库内部优先使用相对链接；提交前确认目标文件与 `#锚点` 均存在；外部链接统一使用 `https://`。
+- **中文排版**：中文与拉丁字母、数字之间加一个空格（如 `支持 Python 3.10+`、`35 个专用子命令`）；中文正文使用全角标点（`，。；：（）`）。代码片段、命令、路径及引用的运行时消息内部不按此规则改空格。
+- **术语**：统一使用下表术语。
+
+| 概念 | 中文术语 | 说明 |
+|------|----------|------|
+| tip / leaf | 末端（叶） | 首次出现时写“末端（叶）”，其后写“末端” |
+| taxon / taxa | 类群 | |
+| monophyly / monophyletic | 单系性 / 单系群（单系） | paraphyletic = 并系，polyphyletic = 复系 |
+| template | 模板 | |
+| color strip | 色带 | |
+| palette / preset | 配色方案 / 配色预设 | 不使用“调色板” |
+| taxonomy | 分类学 | |
+
+`docs/contributing.md` 与 `docs/contributing_en.md` 分别是 `CONTRIBUTING_CN.md` 与 `CONTRIBUTING.md` 的文档站副本；修改任一处时须同步其副本（两者仅标题、语言切换链接与相对链接不同）。`docs/index.md` 与 `docs/index_en.md` 为仓库 README 的摘要页。
+
+提交 Pull Request 前请在本地运行文档检查：
+
+```bash
+python scripts/check_docs.py
+mkdocs build --strict   # 需安装 mkdocs 与 mkdocs-material
+```
+
 ## 提交信息规范
 
 本项目遵循 [Conventional Commits](https://www.conventionalcommits.org/)。请使用 `<type>(<scope>): <summary>` 格式，其中 `<type>` 取以下之一：
@@ -155,7 +196,7 @@ pre-commit run --all-files
 
 `<scope>` 可选，用于指明受影响的模块（例如 `api`、`core`、`templates`、`cli`）。以下示例中，首行 `feat` 为符合规范的示意写法（当前提交历史中尚无 `feat` 提交），其余三行均取自真实提交记录：
 
-```
+```text
 feat(cli): add create-external-shape-bubble subcommand
 fix(core,api): reject duplicate tip labels; warn on retried POST uploads
 docs: add PyiTOL bioRxiv preprint citation

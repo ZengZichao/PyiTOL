@@ -10,7 +10,7 @@
 
 ## 目录结构
 
-```
+```text
 tests/
 ├── conftest.py                         # 全局共享 fixtures（树文件、分类表、API key 等）
 ├── test_concurrency.py                 # 并发与线程安全场景测试

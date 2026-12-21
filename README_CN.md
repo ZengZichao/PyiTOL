@@ -11,6 +11,34 @@
 
 **PyiTOL** 是一个面向 **iTOL (Interactive Tree Of Life)** 平台的 Python CLI 工具，用于系统发育树可视化的全流程自动化。
 
+## 目录
+
+- [功能特性](#功能特性)
+- [安装](#安装)
+- [快速开始](#快速开始)
+- [示例数据](#示例数据)
+- [分类学与单系群分析](#分类学与单系群分析)
+- [模板示例](#模板示例)
+- [树文件操作](#树文件操作)
+- [实用工具](#实用工具)
+- [模板反向学习](#模板反向学习)
+- [配置文件管理](#配置文件管理)
+- [工作流程](#工作流程)
+- [色盲友好配色方案](#色盲友好配色方案)
+- [会话快照与可重复性](#会话快照与可重复性)
+- [大规模数据处理](#大规模数据处理)
+- [输出文件管理](#输出文件管理)
+- [优雅中断](#优雅中断)
+- [错误码](#错误码)
+- [CLI 命令一览](#cli-命令一览)
+- [项目结构](#项目结构)
+- [文档](#文档)
+- [贡献指南](#贡献指南)
+- [依赖库许可证](#依赖库许可证)
+- [引用](#引用)
+- [联系与支持](#联系与支持)
+- [许可证](#许可证)
+
 ## 功能特性
 
 ### 核心功能
@@ -31,7 +59,7 @@
 - **格式 B（表格分号式）**：`d__Archaea;p__Thermoproteota;c__Korarchaeia;...`
 - **混合模式**：自动检测并统一两种格式
 - **可扩展级别**：通过 `--taxonomy-levels` 自定义分类级别前缀
-- **特殊标识符**：`LUCA`（所有细菌和古菌的MRCA）、`LACA`（古菌的MRCA）、`LBCA`（细菌的MRCA）、`ROOT`（全树根，所有末端）
+- **特殊标识符**：`LUCA`（所有细菌和古菌的 MRCA）、`LACA`（古菌的 MRCA）、`LBCA`（细菌的 MRCA）、`ROOT`（全树根，所有末端）
 
 ### 基于单系群的分支折叠
 
@@ -82,6 +110,7 @@ pyitol validate --tree tree.nwk --alphabet DNA
 ```
 
 验证内容：
+
 - 树文件：括号平衡、负分支长度（CRITICAL）、空节点名（ERROR）、重复末端（叶）名称（ERROR）、多根节点（ERROR）
 - 序列文件：字母表检测（DNA/RNA/protein）、ID 唯一性、长度一致性
 - 对抗性防护：恶意字符（控制字符/双向文本）、循环依赖、空文件
@@ -94,6 +123,7 @@ pyitol self-test
 ```
 
 输出 `[PASS]/[FAIL]` 表格，验证：
+
 - 第三方依赖库可导入及版本
 - 内部模块可导入
 - Newick 树解析
@@ -123,11 +153,17 @@ cd PyiTOL
 pip install -e ".[dev]"
 ```
 
-安装可选依赖（内存监控）：
+按需安装可选依赖：
 
 ```bash
-pip install pyitol[memory]
+# 配合 --verbose 输出内存使用情况
+pip install "pyitol[memory]"
+
+# 支持读写 Excel（.xlsx）工作簿
+pip install "pyitol[excel]"
 ```
+
+可用 extras：`memory`（psutil）、`excel`（openpyxl）、`dev`（pytest、pytest-cov、ruff、mypy）。
 
 ### Docker 部署
 
@@ -158,13 +194,14 @@ pyitol self-test
 ```
 
 预期输出：
-```
+
+```text
 pyitol 1.0.3
 license: MIT
 ...
 ```
 
-```
+```text
   PyiTOL Self-Test Results
   =======================================================
   [PASS] Import typer (v0.25.1)
@@ -173,56 +210,6 @@ license: MIT
   [PASS] Monophyly detection (G1=mono, G2=mono)
   ...
   All checks passed.
-```
-
-## 示例数据
-
-项目内置示例数据，位于 `examples/data/` 目录：
-
-| 文件 | 说明 |
-|------|------|
-| `synthetic_130tips.nwk` | 130 个末端的合成系统发育树 |
-| `synthetic_130tips_taxonomy.csv` | 对应分类学表格（Phylum → Genus） |
-| `synthetic_130tips_amr.csv` | 合成抗生素耐药基因数据 |
-| `synthetic_130tips_auto_taxonomy.csv` | 自动提取的分类学表格 |
-| `synthetic_130tips_enriched.csv` | 扩展分析数据 |
-| `synthetic_32tips.nwk` | 32 个末端的合成单系群测试树 |
-| `synthetic_32tips_taxonomy.csv` | 对应分类学表格 |
-| `synthetic_32tips_auto_taxonomy.csv` | 自动提取的分类学表格 |
-| `synthetic_32tips_enriched.csv` | 扩展分析数据 |
-| `synthetic_4096tips.nwk` | 4096 个末端的大型合成树（压测用） |
-| `synthetic_4096tips_taxonomy.csv` | 对应分类学表格 |
-| `synthetic_4096tips_traits.csv` | 性状数据 |
-| `synthetic_5000tips.nwk` | 5000 个末端的大型合成树（压测用） |
-| `synthetic_5000tips_taxonomy.csv` | 对应分类学表格 |
-| `synthetic_5000tips_traits.csv` | 性状数据 |
-
-使用示例数据快速体验：
-
-```bash
-# 查看树信息
-pyitol tree info --tree examples/data/synthetic_130tips.nwk
-
-# 验证输入文件
-pyitol validate --tree examples/data/synthetic_130tips.nwk \
-  --taxonomy examples/data/synthetic_130tips_taxonomy.csv
-
-# 生成色带模板
-pyitol template create color-strip \
-  --tree examples/data/synthetic_130tips.nwk \
-  --taxonomy examples/data/synthetic_130tips_taxonomy.csv \
-  --column Phylum -o phylum_strip.txt
-
-# 检查单系性
-pyitol taxonomy monophyly \
-  --tree examples/data/synthetic_32tips.nwk \
-  --taxonomy examples/data/synthetic_32tips_taxonomy.csv \
-  --rank Genus -o monophyly.csv
-
-# 从末端（叶）名称提取分类学
-pyitol taxonomy extract-from-names \
-  --tree examples/data/synthetic_130tips.nwk \
-  --format auto -o extracted_taxonomy.csv
 ```
 
 ## 快速开始
@@ -260,7 +247,8 @@ pyitol --version
 ```
 
 输出示例：
-```
+
+```text
 pyitol 1.0.3
 license: MIT
 date: 2026-08-26
@@ -331,6 +319,58 @@ pyitol task upload-and-export \
   --parameter background=ffffff
 ```
 
+## 示例数据
+
+项目内置示例数据，位于 `examples/data/` 目录：
+
+| 文件 | 说明 |
+|------|------|
+| `synthetic_130tips.nwk` | 130 个末端的合成系统发育树 |
+| `synthetic_130tips_taxonomy.csv` | 对应分类学表格（Phylum → Genus） |
+| `synthetic_130tips_amr.csv` | 合成抗生素耐药基因数据 |
+| `synthetic_130tips_auto_taxonomy.csv` | 自动提取的分类学表格 |
+| `synthetic_130tips_enriched.csv` | 扩展分析数据 |
+| `synthetic_32tips.nwk` | 32 个末端的合成单系群测试树 |
+| `synthetic_32tips_taxonomy.csv` | 对应分类学表格 |
+| `synthetic_32tips_auto_taxonomy.csv` | 自动提取的分类学表格 |
+| `synthetic_32tips_enriched.csv` | 扩展分析数据 |
+| `synthetic_4096tips.nwk` | 4096 个末端的大型合成树（压测用） |
+| `synthetic_4096tips_taxonomy.csv` | 对应分类学表格 |
+| `synthetic_4096tips_traits.csv` | 性状数据 |
+| `synthetic_5000tips.nwk` | 5000 个末端的大型合成树（压测用） |
+| `synthetic_5000tips_taxonomy.csv` | 对应分类学表格 |
+| `synthetic_5000tips_traits.csv` | 性状数据 |
+
+此外，`data/gtdb_r232/` 内置 GTDB r232 参考数据子集（细菌 `bac120` 与古菌 `ar53`），包括树文件、分类表格、预计算的属级单系性结果和色带模板；`notebooks/` 下提供 3 个 Jupyter 教程。
+
+使用示例数据快速体验：
+
+```bash
+# 查看树信息
+pyitol tree info --tree examples/data/synthetic_130tips.nwk
+
+# 验证输入文件
+pyitol validate --tree examples/data/synthetic_130tips.nwk \
+  --taxonomy examples/data/synthetic_130tips_taxonomy.csv
+
+# 生成色带模板
+pyitol template create color-strip \
+  --tree examples/data/synthetic_130tips.nwk \
+  --taxonomy examples/data/synthetic_130tips_taxonomy.csv \
+  --column Phylum -o phylum_strip.txt
+
+# 检查单系性
+pyitol taxonomy monophyly \
+  --tree examples/data/synthetic_32tips.nwk \
+  --taxonomy examples/data/synthetic_32tips_taxonomy.csv \
+  --rank Genus -o monophyly.csv
+
+# 从末端（叶）名称提取分类学
+pyitol taxonomy extract-from-names \
+  --tree examples/data/synthetic_130tips.nwk \
+  --format auto -o extracted_taxonomy.csv
+```
+
 ## 分类学与单系群分析
 
 ### 从末端（叶）名称自动提取分类学
@@ -388,6 +428,7 @@ pyitol taxonomy check-and-style \
 ```
 
 支持的美化类型：
+
 - `color-branch`：分支着色
 - `highlight`：标签背景高亮
 - `color-strip`：外圈色带
@@ -462,7 +503,8 @@ PyiTOL 生成的模板文件均为纯文本格式，可直接上传至 iTOL 平�
 | 会话快照 (`.yaml`) | YAML | 记录操作历史，支持 `replay` 回放 |
 
 模板文件示例结构：
-```
+
+```text
 DATASET_COLORSTRIP
 SEPARATOR TAB
 DATASET_LABEL Phylum
@@ -541,6 +583,7 @@ pyitol --config pyitol.yaml template create color-strip \
 ```
 
 配置文件示例 (`pyitol.yaml`)：
+
 ```yaml
 tree: examples/data/synthetic_130tips.nwk
 taxonomy: examples/data/synthetic_130tips_taxonomy.csv
@@ -553,7 +596,7 @@ palette: tol_bright
 
 ## 工作流程
 
-```
+```text
 ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
 │    输入     │     │    分类     │     │    模板     │
 │    文件     │     │    解析     │     │    生成     │
@@ -637,6 +680,7 @@ pyitol template create color-strip --tree tree.nwk -o output.txt --no-clobber
 ## 优雅中断
 
 按 `Ctrl+C` 可优雅终止程序：
+
 - 输出当前处理进度
 - 关闭所有打开的文件句柄
 - 删除未完成的临时文件
@@ -647,8 +691,8 @@ pyitol template create color-strip --tree tree.nwk -o output.txt --no-clobber
 | 退出码 | 含义 | 说明 |
 |--------|------|------|
 | 0 | 成功 | 操作正常完成 |
-| 1 | 运行错误 | 内部错误、依赖问题、API失败 |
-| 2 | 参数错误 | 无效的CLI参数、验证失败 |
+| 1 | 运行错误 | 内部错误、依赖问题、API 失败 |
+| 2 | 参数错误 | 无效的 CLI 参数、验证失败 |
 | 3 | 数据错误 | 输入文件格式/内容错误 |
 | 130 | 用户中断 | 收到 SIGINT (Ctrl+C) |
 
@@ -656,7 +700,7 @@ pyitol template create color-strip --tree tree.nwk -o output.txt --no-clobber
 
 ## CLI 命令一览
 
-```
+```text
 pyitol
 ├── --version             显示版本号、Git哈希和依赖库版本
 ├── --verbose             显示详细日志
@@ -697,44 +741,63 @@ pyitol
 
 ## 项目结构
 
-```
+```text
 PyiTOL/
 ├── src/pyitol/                 源代码
-│   ├── api/                    iTOL API 客户端
-│   ├── cli/                    CLI 命令定义
-│   ├── core/                   核心算法（解析器、单系群检测、分类学）
-│   ├── templates/              模板生成器和 schema 定义
-│   └── utils/                  工具函数（颜色、I/O、会话、日志、shutdown）
+│   ├── api/                    iTOL API 客户端（重试、错误翻译）
+│   ├── cli/                    CLI 命令定义（Typer）
+│   ├── core/                   核心算法（解析器、分类学、单系性、校验器）
+│   ├── templates/              模板生成器、schema 与预设
+│   └── utils/                  工具函数（颜色、I/O、会话、日志、优雅退出）
 ├── tests/                      测试套件（1500+ 个测试）
-│   ├── data/                   测试数据文件
-│   ├── core/                   核心算法测试
+│   ├── api/                    API 客户端测试
 │   ├── cli/                    CLI 命令测试
+│   ├── core/                   核心算法测试
 │   ├── templates/              模板系统测试
 │   ├── utils/                  工具函数测试
-│   └── api/                    API 客户端测试
+│   └── data/                   测试数据文件
 ├── examples/
-│   └── data/                   演示数据文件
-├── docs/                       文档
-│   ├── cli.md                  CLI 参考手册
-│   ├── api.md                  API 指南
-│   ├── error_codes.md          错误码参考
-│   └── tutorials/              教程
-│       ├── quickstart.md       快速开始指南
-│       ├── templates.md        模板类型概览
-│       └── taxonomy.md         分类学分析教程
-├── benchmarks/                 性能基准
-└── pyproject.toml              项目配置
+│   ├── api_demos/              API 用法示例
+│   ├── template_demos/         模板生成示例
+│   └── data/                   合成树、分类表格与性状数据
+├── benchmarks/                 可扩展性、准确性与 iTOL 验收基准
+├── data/gtdb_r232/             内置 GTDB r232 参考数据子集
+├── notebooks/                  Jupyter 教程
+├── scripts/                    辅助脚本（分类提取、交叉验证、文档检查）
+├── docs/                       MkDocs 文档站点（中文 / 英文）
+│   ├── cli.md, cli_en.md       CLI 参考手册
+│   ├── api.md, api_en.md       API 指南
+│   ├── templates-reference.md, templates-reference_en.md
+│   ├── error_codes.md, error_codes_en.md
+│   ├── troubleshooting.md, troubleshooting_en.md
+│   └── tutorials/              快速开始、模板与分类分析教程
+├── .github/                    CI、发布与 Issue 模板
+├── config.example.yaml         带注释的配置模板
+├── mkdocs.yml                  文档站点配置
+├── Dockerfile                  容器镜像定义
+└── pyproject.toml              打包与工具配置
 ```
 
 ## 文档
+
+完整文档站点（中英文双语）：<https://zengzichao.github.io/PyiTOL/>。主要页面：
 
 - [快速开始指南](docs/tutorials/quickstart.md)
 - [模板类型概览](docs/tutorials/templates.md)
 - [分类学分析教程](docs/tutorials/taxonomy.md)
 - [CLI 参考手册](docs/cli.md)
+- [模板生成专用子命令参考](docs/templates-reference.md)
 - [API 指南](docs/api.md)
 - [错误码参考](docs/error_codes.md)
+- [故障排除指南](docs/troubleshooting.md)
 - [贡献指南](CONTRIBUTING_CN.md)
+- [变更日志](CHANGELOG_CN.md)
+
+英文文档：[README.md](README.md) 与 [docs/index_en.md](docs/index_en.md)。
+
+## 贡献指南
+
+欢迎贡献代码、文档与问题报告。开发环境搭建、编码与文档规范、提交信息约定及 Pull Request 流程见 [CONTRIBUTING_CN.md](CONTRIBUTING_CN.md)。参与本项目即表示同意遵守 [行为准则](CODE_OF_CONDUCT_CN.md)；项目治理与决策流程见 [GOVERNANCE_CN.md](GOVERNANCE_CN.md)。
 
 ## 依赖库许可证
 

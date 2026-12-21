@@ -1,6 +1,6 @@
 # PyiTOL CLI Complete Reference
 
-[中文](cli.md) | English
+English | [中文](cli.md)
 
 ## Global Parameters
 
@@ -17,13 +17,13 @@ All subcommands share the following global parameters:
 
 ## Command Overview
 
-```
+```text
 pyitol [global parameters] <main command> <subcommand> [parameters]
 ```
 
 ---
 
-## self-test - Self-Test Mode
+## self-test — Self-Test Mode
 
 ### `pyitol self-test`
 
@@ -34,6 +34,7 @@ pyitol self-test
 ```
 
 Outputs a `[PASS]/[FAIL]` table that verifies:
+
 - Third-party dependency libraries can be imported and their versions
 - Internal modules can be imported
 - Newick tree parsing
@@ -45,7 +46,7 @@ Exit code: 0=all passed, 1=some failed
 
 ---
 
-## validate - Input Validation
+## validate — Input Validation
 
 ### `pyitol validate`
 
@@ -69,13 +70,14 @@ pyitol validate --tree tree.nwk --taxonomy tax.csv --sequence seqs.fasta --alpha
 | `--color` | | Color code (can be specified multiple times) |
 
 **Deep validation contents**:
+
 - Tree file: bracket balance, negative branch lengths (CRITICAL), empty node names (ERROR), duplicate tip names (ERROR), multiple root nodes (ERROR)
 - Sequence file: alphabet detection (DNA/RNA/protein), ID uniqueness, length consistency
 - Adversarial protection: malicious characters (control characters/bidirectional text), circular dependencies, empty files
 
 ---
 
-## config - Configuration File Management
+## config — Configuration File Management
 
 ### `pyitol config init`
 
@@ -93,9 +95,9 @@ pyitol config init --output pyitol_config.yaml
 
 ---
 
-## template - Template Management
+## template — Template Management
 
-### `pyitol template create <type>` ⭐ Unified Entry
+### `pyitol template create <type>` — Unified Entry
 
 Creates an iTOL v7 template file based on the type. This is the **recommended unified entry** for template generation.
 
@@ -209,7 +211,7 @@ PyiTOL also provides 34 dedicated subcommands `pyitol template create-*` (e.g. `
 
 ---
 
-## taxonomy - Taxonomy Analysis
+## taxonomy — Taxonomy Analysis
 
 ### `pyitol taxonomy ranks`
 
@@ -265,6 +267,7 @@ pyitol taxonomy extract-from-names --tree tree.nwk \
 | `--taxonomy-delimiter-mode` | `segment` | Name parsing strategy for the embedded format: `segment` (default, forward segment-by-segment matching) / `reverse` (strict reverse order) / `greedy` (cut from the first `_d_`) |
 
 **Supported formats**:
+
 - **GTDB (Format B)**: `d__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;...`
 - **Embedded (Format A)**: `GB_GCA_0001_d_Bacteria_p_Proteo_c_Gamma_o_Enter_f_Enter_g_Escherichia`
 - **NCBI**: `Genus_species`
@@ -299,6 +302,7 @@ pyitol taxonomy monophyly --taxonomy taxonomy.csv --tree tree.nwk \
 | `--polytomy-mode` | Polytomy handling strategy: `strict`/`relaxed`/`data-insufficient`, default `strict`. When a group's members occupy only some child branches of a polytomous LCA: `strict` (default) and `data-insufficient` return data_insufficient; `relaxed` returns paraphyletic instead of polyphyletic |
 
 **Special identifiers**:
+
 - `LUCA`: MRCA of all bacteria and archaea
 - `LACA`: MRCA of all archaea
 - `LBCA`: MRCA of all bacteria
@@ -350,6 +354,7 @@ pyitol taxonomy style \
 ```
 
 **Supported style actions** (`--action`):
+
 - `color-branch` / `color-label` / `color-range` / `color-strip`
 - `style-branch` / `style-label`
 - `width` / `highlight` / `symbol` / `range` / `gradient`
@@ -372,7 +377,7 @@ pyitol taxonomy convert-connect --input binary.csv --output connections.csv
 
 ---
 
-## task - API Task Management
+## task — API Task Management
 
 ### `pyitol task upload`
 
@@ -497,7 +502,7 @@ pyitol task run --config-list batch.yaml
 
 ---
 
-## tree - Tree File Operations
+## tree — Tree File Operations
 
 ### `pyitol tree info`
 
@@ -517,7 +522,7 @@ pyitol tree format-support-values --tree tree.nwk --output formatted.nwk
 
 ---
 
-## utils - Utilities
+## utils — Utilities
 
 ### `pyitol utils tree-info`
 
@@ -568,7 +573,7 @@ Builds a phylogenetic tree based on count-value distances.
 pyitol utils count-to-tree --data counts.csv --output tree.nwk --method upgma
 ```
 
-### `pyitol utils df-tree` ⭐
+### `pyitol utils df-tree`
 
 Builds a Newick-format phylogenetic tree directly from a data frame.
 
@@ -610,7 +615,7 @@ pyitol utils preview --taxonomy tax.csv --tree tree.nwk --column Phylum
 
 ---
 
-## learn - Learning from Existing Templates
+## learn — Learning from Existing Templates
 
 ### `pyitol learn template`
 
@@ -628,7 +633,7 @@ Views available color palette presets.
 pyitol learn palette --preset-name nature
 ```
 
-### `pyitol learn train-theme` ⭐
+### `pyitol learn train-theme`
 
 Batch-learns themes from a template directory and generates recommended default parameters.
 
@@ -638,7 +643,7 @@ pyitol learn train-theme --dir ./templates --output theme.json --min-freq 0.5
 
 ---
 
-## replay - Action Replay
+## replay — Action Replay
 
 ### `pyitol replay`
 

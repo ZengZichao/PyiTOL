@@ -76,19 +76,34 @@ jobs:
           # 覆盖率门槛由 pytest 的 --cov-fail-under=80 在本地强制。
           fail_ci_if_error: false
 
+  docs:
+    name: Documentation checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Check documentation standards
+        run: python scripts/check_docs.py
+
   # 单一汇总 job，作为分支保护里的 required status check：
   # 矩阵增删组合时无需同步修改保护规则。
   gate:
     name: CI gate
-    needs: test
+    needs: [test, docs]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Fail if any matrix job failed
-        if: needs.test.result != 'success'
+      - name: Fail if any job failed
+        if: needs.test.result != 'success' || needs.docs.result != 'success'
         run: |
           echo "test matrix result: ${{ needs.test.result }}"
+          echo "docs result: ${{ needs.docs.result }}"
           exit 1
 
-      - name: All matrix jobs passed
-        run: echo "CI passed on all matrix combinations"
+      - name: All jobs passed
+        run: echo "CI passed on all matrix combinations and documentation checks"

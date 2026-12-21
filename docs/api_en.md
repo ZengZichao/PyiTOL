@@ -1,6 +1,6 @@
 # PyiTOL API Usage Guide
 
-[中文](api.md) | English
+English | [中文](api.md)
 
 PyiTOL wraps iTOL's three batch API endpoints, supporting automatic retry, error translation, and multi-format export.
 
@@ -209,6 +209,7 @@ For the complete error code table, see [Error Codes Reference](error_codes_en.md
 ## Network Retry
 
 The API client has a built-in exponential backoff retry strategy:
+
 - Automatically retries HTTP 429, 500, 502, 503, 504
 - Default retry count: 3
 - Adjustable via the `--retry` parameter
